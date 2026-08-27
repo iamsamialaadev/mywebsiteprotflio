@@ -2,783 +2,493 @@
 <html lang="ar" dir="rtl" x-data="portfolio()" :lang="lang" :dir="dir" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="Sami Alaa Sami - Sales & Marketing Manager, Creative Strategist, and Founder. Transforming ideas into powerful brands and digital products.">
-    <meta name="keywords" content="Sami Alaa, Marketing Manager, Creative Strategist, Branding, Digital Products, Portfolio">
-    <title x-text="t.title">Sami Alaa Sami | Portfolio</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="description" content="سامي علاء سامي - استراتيجي إبداعي، مدير مبيعات وتسويق، ومطور تطبيقات.">
 
-    <!-- Favicon -->
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://iamsamialaa.com/">
+    <meta property="og:title" content="Sami Alaa Sami | Creative Strategist & Dev">
+    <meta property="og:description" content="نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية. استكشف أعمالي الريادية والإبداعية.">
+    <meta property="og:image" content="assets/img/0me.png">
+    <meta property="twitter:card" content="summary_large_image">
+
+    <title x-text="t.title">سامي علاء سامي | استراتيجي إبداعي</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/icon-192.png">
-
-    <!-- Theme Initialization Script -->
-    <script>
-        (function() {
-            const theme = localStorage.getItem('theme') || 'system';
-            if (theme === 'dark' || (theme === 'system' && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-                document.documentElement.classList.add('dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-            }
-        })();
-    </script>
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&family=Poppins:wght@300;400;600;700&family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
-
-    <!-- Tailwind CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700;900&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
-    <!-- Alpine.js -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-    <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-
-    <!-- Local Fonts Definition -->
-    <style>
-        @font-face {
-            font-family: 'Kufam';
-            src: url('assets/fonts/Kufam-Regular.ttf') format('truetype');
-            font-weight: normal;
-            font-display: swap;
-        }
-    </style>
-
     <script>
         tailwind.config = {
             darkMode: 'class',
             theme: {
                 extend: {
-                    colors: {
-                        primary: '#0D1B2A',
-                        brand: '#8F00FF',
-                        accent: '#3EF8C2',
-                        offwhite: '#F5F5F5',
-                    },
-                    fontFamily: {
-                        arabic: ['Kufam', 'Cairo', 'sans-serif'],
-                        english: ['Space Grotesk', 'Poppins', 'sans-serif'],
-                    }
+                    colors: { primary: '#0D1B2A', brand: '#8F00FF', accent: '#3EF8C2', offwhite: '#F5F5F5' },
+                    fontFamily: { arabic: ['Cairo', 'sans-serif'], english: ['Space Grotesk', 'sans-serif'] }
                 }
             }
         }
     </script>
-
     <style>
         [x-cloak] { display: none !important; }
-        .font-ar { font-family: 'Kufam', 'Cairo', sans-serif; }
-        .font-en { font-family: 'Space Grotesk', 'Poppins', sans-serif; }
+        .font-ar { font-family: 'Cairo', sans-serif; }
+        .font-en { font-family: 'Space Grotesk', sans-serif; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { overflow-x: hidden; opacity: 0; animation: fadeInPage 1s forwards; }
+        @keyframes fadeInPage { to { opacity: 1; } }
+        section { scroll-margin-top: 100px; }
+        @media (max-width: 768px) { section { scroll-margin-top: 80px; } }
         .bg-gradient-brand {
-            background: linear-gradient(135deg, #8F00FF 0%, #3EF8C2 100%);
+            background: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
         }
-        .text-glow {
-            text-shadow: 0 0 15px rgba(143, 0, 255, 0.4);
-        }
-        .card-blur {
-            background: rgba(255, 255, 255, 0.7);
-            backdrop-filter: blur(12px);
-            border: 1px solid rgba(13, 27, 42, 0.05);
-        }
-        .dark .card-blur {
-            background: rgba(13, 27, 42, 0.7);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-        }
-        .hover-accent:hover {
-            border-color: #3EF8C2;
-            box-shadow: 0 0 20px rgba(62, 248, 194, 0.1);
-        }
-        .experience-dot {
-            box-shadow: 0 0 10px #3EF8C2, 0 0 20px #3EF8C2;
-        }
-
-        /* New Animations */
-        @keyframes float {
-            0% { transform: translateY(0px); }
-            50% { transform: translateY(-20px); }
-            100% { transform: translateY(0px); }
-        }
-        .animate-float {
-            animation: float 6s ease-in-out infinite;
-        }
-
-        @keyframes pulse-glow {
-            0% { box-shadow: 0 0 5px rgba(62, 248, 194, 0.2); }
-            50% { box-shadow: 0 0 20px rgba(62, 248, 194, 0.5); }
-            100% { box-shadow: 0 0 5px rgba(62, 248, 194, 0.2); }
-        }
-        .status-pulse {
-            animation: pulse-glow 2s infinite;
-        }
-
-        .hover-lift {
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-        }
-        .hover-lift:hover {
-            transform: translateY(-10px) scale(1.02);
-        }
-
-        .reveal-text {
-            mask-image: linear-gradient(to right, black 50%, transparent 100%);
-            mask-size: 200% 100%;
-            mask-position: 100% 0;
-            transition: mask-position 1s ease;
-        }
-        .aos-animate .reveal-text {
-            mask-position: 0 0;
-        }
-
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: #F5F5F5; }
-        .dark ::-webkit-scrollbar-track { background: #0D1B2A; }
-        ::-webkit-scrollbar-thumb { background: #8F00FF; border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: #3EF8C2; }
+        @keyframes gradientBG { 0%, 100% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } }
+        #scroll-progress { position: fixed; top: 0; left: 0; height: 3px; background: linear-gradient(to right, #8F00FF, #3EF8C2); z-index: 100; transition: width 0.1s ease-out; }
+        .card-blur { backdrop-filter: blur(16px); border-radius: 2rem; transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1); }
+        .dark .card-blur { background: rgba(13, 27, 42, 0.6); border: 1px solid rgba(255, 255, 255, 0.08); }
+        .card-blur { background: rgba(255, 255, 255, 0.7); border: 1px solid rgba(13, 27, 42, 0.08); }
+        .hover-lift:hover { transform: translateY(-12px) scale(1.02); box-shadow: 0 30px 60px -12px rgba(143, 0, 255, 0.25); border-color: rgba(143, 0, 255, 0.3); }
+        @keyframes floatPremium { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-20px) rotate(1deg); } }
+        .animate-float-premium { animation: floatPremium 6s ease-in-out infinite; }
+        nav.scrolled { padding: 0.6rem 1.5rem !important; margin-top: 0.5rem; width: 95%; left: 2.5%; border-radius: 1.5rem; box-shadow: 0 20px 40px rgba(0,0,0,0.1); background: rgba(255, 255, 255, 0.8) !important; }
+        @media (min-width: 1024px) { nav.scrolled { width: 80%; left: 10%; padding: 0.8rem 2.5rem !important; margin-top: 1rem; border-radius: 2rem; } }
+        .dark nav.scrolled { background: rgba(13, 27, 42, 0.8) !important; }
     </style>
 </head>
-<body class="bg-offwhite dark:bg-primary text-primary dark:text-offwhite overflow-x-hidden selection:bg-brand selection:text-white transition-colors duration-300" :class="lang === 'ar' ? 'font-ar' : 'font-en'">
+<body class="bg-offwhite dark:bg-primary text-primary dark:text-offwhite transition-colors duration-500 overflow-x-hidden relative" :class="lang === 'ar' ? 'font-ar' : 'font-en'">
+    <div id="scroll-progress"></div>
 
     <!-- Navigation -->
-    <nav class="fixed w-full z-50 card-blur px-6 py-4 border-b border-primary/5 dark:border-white/5 transition-all">
+    <nav id="main-nav" class="fixed w-full z-50 card-blur px-6 md:px-8 py-4 border-b border-black/5 dark:border-white/5 rounded-none transition-all duration-500">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <div class="flex items-center">
-                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Sami Alaa Logo" class="h-10 w-auto">
-            </div>
-
-            <div class="hidden lg:flex space-x-6 rtl:space-x-reverse items-center">
-                <a href="#about" class="hover:text-accent transition font-medium" x-text="t.nav.about"></a>
-                <a href="#skills" class="hover:text-accent transition font-medium" x-text="t.nav.skills"></a>
-                <a href="#experience" class="hover:text-accent transition font-medium" x-text="t.nav.experience"></a>
-                <a href="#portfolio" class="hover:text-accent transition font-medium" x-text="t.nav.portfolio"></a>
-                <a href="#contact" class="px-6 py-2 bg-brand text-white rounded-full hover:shadow-[0_0_15px_#8F00FF] transition-all transform hover:-translate-y-0.5" x-text="t.nav.contact"></a>
-
-                <div class="flex items-center bg-primary/5 dark:bg-white/5 p-1 rounded-full border border-primary/10 dark:border-white/10">
-                    <button @click="toggleLang()" class="px-4 py-1 rounded-full text-sm font-bold hover:bg-white/10 transition" x-text="lang === 'ar' ? 'EN' : 'عربي'"></button>
-                    <div class="w-px h-4 bg-primary/10 dark:bg-white/10 mx-1"></div>
-                    <button @click="toggleTheme()" class="p-2 rounded-full hover:bg-brand/10 transition text-brand" :title="t.theme_title">
-                        <template x-if="theme === 'system'">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        </template>
-                        <template x-if="theme === 'light'">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        </template>
-                        <template x-if="theme === 'dark'">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                        </template>
+            <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-8 md:h-10 w-auto transition-transform hover:scale-110">
+            <div class="hidden lg:flex items-center space-x-6 rtl:space-x-reverse">
+                <template x-for="(val, key) in t.nav" :key="key">
+                    <a :href="'#'+key" class="font-bold transition text-sm uppercase tracking-wider hover:text-brand" :class="activeSection === key ? 'text-brand' : 'text-primary/70 dark:text-offwhite/70'" x-text="val"></a>
+                </template>
+                <div class="flex items-center bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/10 dark:border-white/10">
+                    <button @click="toggleLang()" class="p-2 hover:bg-brand/10 rounded-full transition text-brand">
+                        <span x-show="langState === 'system'"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
+                        <span x-show="langState === 'ar'" class="text-lg font-bold px-1 leading-none">ع</span>
+                        <span x-show="langState === 'en'" class="text-sm font-bold px-1 leading-none font-black">EN</span>
+                    </button>
+                    <div class="w-px h-4 bg-black/10 dark:bg-white/10 mx-1"></div>
+                    <button @click="toggleTheme()" class="p-2 hover:bg-brand/10 rounded-full transition text-brand">
+                        <svg x-show="theme === 'system'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <svg x-show="theme === 'light'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg x-show="theme === 'dark'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                     </button>
                 </div>
             </div>
-
-            <!-- Mobile Menu Toggle -->
-            <div class="flex items-center space-x-4 lg:hidden rtl:space-x-reverse">
-                <button @click="toggleTheme()" class="p-2 text-brand">
-                    <template x-if="isDark">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    </template>
-                    <template x-if="!isDark">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
-                    </template>
+            <div class="flex items-center space-x-2 rtl:space-x-reverse lg:hidden">
+                <button @click="toggleLang()" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all">
+                    <span x-show="langState === 'system'"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
+                    <span x-show="langState === 'ar'" class="text-xl font-black">ع</span>
+                    <span x-show="langState === 'en'" class="text-sm font-black">EN</span>
                 </button>
-                <button @click="mobileMenuOpen = true" class="text-accent">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <button @click="toggleTheme()" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all">
+                    <svg x-show="theme === 'system'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <svg x-show="theme === 'light'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg x-show="theme === 'dark'" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                 </button>
+                <button @click="mobileMenuOpen = true" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" stroke-linecap="round" d="M4 8h16M4 16h16"></path></svg></button>
             </div>
         </div>
     </nav>
 
     <!-- Mobile Menu Drawer -->
-    <div x-show="mobileMenuOpen"
-         x-transition:enter="transition ease-out duration-300"
-         x-transition:enter-start="translate-x-full"
-         x-transition:enter-end="translate-x-0"
-         x-transition:leave="transition ease-in duration-300"
-         x-transition:leave-start="translate-x-0"
-         x-transition:leave-end="translate-x-full"
-         class="fixed inset-0 z-[100] lg:hidden" x-cloak>
-        <div class="absolute inset-0 bg-primary/90 backdrop-blur-sm" @click="mobileMenuOpen = false"></div>
-        <div class="absolute right-0 top-0 bottom-0 w-3/4 max-w-sm bg-offwhite dark:bg-primary shadow-2xl p-8 flex flex-col h-full border-l border-white/5">
-            <div class="flex justify-between items-center mb-12">
-                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" class="h-8 w-auto">
-                <button @click="mobileMenuOpen = false" class="text-brand">
-                    <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
-                </button>
+    <div x-show="mobileMenuOpen" x-transition.opacity class="fixed inset-0 z-[100] lg:hidden" x-cloak>
+        <div class="absolute inset-0 bg-primary/80 backdrop-blur-lg" @click="mobileMenuOpen = false"></div>
+        <div class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white dark:bg-primary shadow-2xl p-8 flex flex-col border-l border-white/10 transition-transform duration-500 transform" :class="mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'">
+            <div class="flex justify-between items-center mb-16">
+                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-8 w-auto">
+                <button @click="mobileMenuOpen = false" class="p-3 bg-brand/10 text-brand rounded-2xl"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
-            <nav class="flex flex-col space-y-6 text-xl font-bold">
-                <a href="#about" @click="mobileMenuOpen = false" class="hover:text-accent transition" x-text="t.nav.about"></a>
-                <a href="#skills" @click="mobileMenuOpen = false" class="hover:text-accent transition" x-text="t.nav.skills"></a>
-                <a href="#experience" @click="mobileMenuOpen = false" class="hover:text-accent transition" x-text="t.nav.experience"></a>
-                <a href="#portfolio" @click="mobileMenuOpen = false" class="hover:text-accent transition" x-text="t.nav.portfolio"></a>
-                <a href="#contact" @click="mobileMenuOpen = false" class="text-brand" x-text="t.nav.contact"></a>
+            <nav class="flex flex-col space-y-6 text-start font-black text-3xl">
+                <template x-for="(val, key) in t.nav" :key="key">
+                    <a :href="'#'+key" @click="mobileMenuOpen = false" x-text="val" class="transition hover:text-brand" :class="activeSection === key ? 'text-brand' : 'text-primary dark:text-offwhite'"></a>
+                </template>
             </nav>
-            <div class="mt-auto pt-10 border-t border-primary/10 dark:border-white/10 flex justify-between items-center">
-                <button @click="toggleLang()" class="px-6 py-2 bg-brand text-white rounded-xl text-sm font-bold" x-text="lang === 'ar' ? 'Switch to English' : 'التحويل للعربية'"></button>
-            </div>
         </div>
     </div>
 
     <!-- Hero Section -->
-    <section class="min-h-screen flex items-center pt-28 lg:pt-20 px-6 relative overflow-hidden">
-        <div class="absolute top-1/4 -right-20 w-[300px] lg:w-[500px] h-[300px] lg:h-[500px] bg-brand/10 blur-[100px] lg:blur-[150px] rounded-full"></div>
-        <div class="absolute bottom-1/4 -left-20 w-[300px] lg:w-[500px] h-[300px] lg:h-[500px] bg-accent/5 blur-[100px] lg:blur-[150px] rounded-full"></div>
-
-        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12 lg:gap-16 items-center relative z-10">
-            <div data-aos="fade-right" class="text-center lg:text-start">
-                <h1 class="text-4xl md:text-5xl lg:text-7xl font-bold mb-6 leading-[1.1]">
-                    <span x-text="t.hero.greeting"></span><br>
+    <section id="hero" class="min-h-screen flex items-center pt-32 pb-20 lg:py-20 px-6 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10 w-full text-center lg:text-start">
+            <div data-aos="fade-up" data-aos-duration="1000">
+                <h1 class="text-3xl md:text-6xl lg:text-8xl font-black mb-6 leading-[1.2] lg:leading-[1.1]">
+                    <span class="text-gray-400 text-lg md:text-3xl font-bold block mb-4" x-text="t.hero.greeting"></span>
                     <span class="text-transparent bg-clip-text bg-gradient-brand" x-text="t.hero.name"></span>
                 </h1>
-                <div class="inline-flex items-center space-x-2 rtl:space-x-reverse bg-brand/5 dark:bg-brand/10 border border-brand/20 dark:border-brand/20 px-4 py-2 rounded-full mb-8 transition-colors">
-                    <span class="relative flex h-3 w-3">
-                      <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-accent opacity-75"></span>
-                      <span class="relative inline-flex rounded-full h-3 w-3 bg-accent"></span>
-                    </span>
-                    <span class="text-sm font-bold text-brand dark:text-accent uppercase tracking-widest" x-text="t.hero.status"></span>
+                <div class="inline-flex items-center space-x-2 rtl:space-x-reverse bg-brand/10 px-4 py-2 rounded-full mb-8">
+                    <span class="w-2.5 h-2.5 bg-accent rounded-full animate-pulse shadow-[0_0_15px_#3EF8C2]"></span>
+                    <span class="text-xs md:text-sm font-bold text-brand dark:text-accent uppercase tracking-widest" x-text="t.hero.status"></span>
                 </div>
-                <h2 class="text-xl md:text-2xl lg:text-3xl font-semibold mb-8 text-gray-500 dark:text-gray-300" x-text="t.hero.role"></h2>
-                <p class="text-base md:text-lg text-gray-600 dark:text-gray-400 mb-10 max-w-xl mx-auto lg:mx-0 leading-relaxed" x-text="t.hero.description"></p>
-
-                <div class="flex flex-wrap justify-center lg:justify-start gap-4">
-                    <a href="#portfolio" class="px-8 lg:px-10 py-3 lg:py-4 bg-gradient-brand text-white font-bold rounded-xl hover:scale-105 transition transform shadow-lg shadow-brand/20" x-text="t.hero.cta_work"></a>
-                    <a href="#contact" class="px-8 lg:px-10 py-3 lg:py-4 border-2 border-brand text-brand font-bold rounded-xl hover:bg-brand hover:text-white transition" x-text="t.hero.cta_contact"></a>
-                </div>
-            </div>
-
-            <div class="relative lg:block" data-aos="zoom-in" data-aos-duration="1500">
-                <div class="relative w-full max-w-[280px] md:max-w-[400px] lg:max-w-lg mx-auto animate-float">
-                    <div class="absolute inset-0 bg-gradient-brand rounded-[2rem] rotate-6 opacity-20 scale-105 blur-sm"></div>
-                    <div class="relative card-blur rounded-[2rem] border border-white/10 p-2 overflow-hidden aspect-square shadow-2xl">
-                        <img src="assets/img/0me.png" alt="Sami Alaa Sami" class="w-full h-full object-cover rounded-[1.5rem] grayscale hover:grayscale-0 transition duration-700">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Summary Section -->
-    <section id="about" class="py-32 px-6 bg-white dark:bg-[#0B1521] transition-colors">
-        <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
-            <h3 class="text-brand dark:text-accent font-bold uppercase tracking-[0.2em] mb-6" x-text="t.nav.about"></h3>
-            <p class="text-2xl md:text-3xl leading-relaxed text-primary dark:text-gray-200 font-medium" x-text="t.about.summary"></p>
-        </div>
-    </section>
-
-    <!-- Experience Section -->
-    <section id="experience" class="py-32 px-6 relative dark:bg-primary transition-colors">
-        <div class="max-w-6xl mx-auto">
-            <h3 class="text-4xl md:text-5xl font-bold mb-20 text-center" x-text="t.nav.experience"></h3>
-
-            <div class="relative border-l-2 border-brand/20 ml-6 rtl:ml-0 rtl:mr-6 rtl:border-l-0 rtl:border-r-2 space-y-16">
-                <template x-for="(exp, index) in t.experience" :key="index">
-                    <div class="relative pl-10 rtl:pl-0 rtl:pr-10"
-                         :data-aos="index % 2 === 0 ? 'fade-left' : 'fade-right'"
-                         data-aos-duration="800">
-                        <div class="absolute -left-[11px] rtl:-left-auto rtl:-right-[11px] top-0 w-5 h-5 bg-accent rounded-full experience-dot"></div>
-                        <div class="card-blur p-8 rounded-2xl hover-accent hover-lift transition-all duration-300 group shadow-lg dark:shadow-none">
-                            <div class="flex flex-wrap justify-between items-start gap-4 mb-6">
-                                <div>
-                                    <span class="text-gray-500 dark:text-gray-400 font-mono text-sm bg-primary/5 dark:bg-white/5 px-3 py-1 rounded-full mb-3 inline-block" x-text="exp.date"></span>
-                                    <h4 class="text-3xl font-bold text-primary dark:text-white group-hover:text-brand transition" x-text="exp.title"></h4>
-                                    <div class="flex items-center mt-2 text-primary dark:text-offwhite font-bold text-lg">
-                                        <span x-text="exp.company"></span>
-                                        <span class="mx-2 text-gray-400 dark:text-gray-600 font-normal">|</span>
-                                        <span class="text-gray-500 dark:text-gray-400 text-sm font-normal" x-text="exp.location"></span>
-                                    </div>
-                                </div>
-                            </div>
-                            <p class="text-gray-700 dark:text-gray-300 mb-6 leading-relaxed border-l-2 border-accent/20 pl-4 rtl:border-l-0 rtl:border-r-2 rtl:pl-0 rtl:pr-4" x-text="exp.desc"></p>
-                            <ul class="grid md:grid-cols-2 gap-3 text-gray-600 dark:text-gray-400 text-sm">
-                                <template x-for="point in exp.points">
-                                    <li class="flex items-start">
-                                        <svg class="w-4 h-4 text-accent mr-2 rtl:mr-0 rtl:ml-2 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"></path></svg>
-                                        <span x-text="point"></span>
-                                    </li>
-                                </template>
-                            </ul>
+                <h2 class="text-lg md:text-2xl lg:text-3xl font-semibold mb-10 text-gray-500 dark:text-gray-400 max-w-2xl mx-auto lg:mx-0" x-text="t.hero.role"></h2>
+                <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 px-4 sm:px-0">
+                    <a href="#portfolio" class="px-8 py-4 bg-brand text-white font-bold rounded-2xl hover:scale-105 transition shadow-xl text-lg text-center" x-text="t.hero.cta_work"></a>
+                    <a href="https://docs.google.com/document/d/1byuxETU4cznrbE15zgTyYf385SQ1DBFJjN_BZRudStY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-8 py-4 border-2 border-brand text-brand font-bold rounded-2xl hover:bg-brand hover:text-white transition text-lg flex items-center justify-center space-x-3 rtl:space-x-reverse group">
+                        <div class="relative w-6 h-6 flex items-center justify-center overflow-hidden">
+                            <!-- Animated PDF Icon -->
+                            <svg class="w-full h-full transform group-hover:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <svg class="absolute top-full w-full h-full transform group-hover:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                         </div>
-                    </div>
-                </template>
+                        <span x-text="t.hero.cta_cv"></span>
+                    </a>
+                </div>
+            </div>
+            <div class="relative mt-6 lg:mt-0" data-aos="zoom-in" data-aos-duration="1500">
+                <div class="animate-float-premium">
+                    <img src="assets/img/0me.png" alt="Sami Alaa Sami" loading="eager" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Skills Section -->
-    <section id="skills" class="py-32 px-6 bg-white dark:bg-[#0B1521] transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-20">
-                <h3 class="text-4xl font-bold mb-4 text-primary dark:text-white" x-text="t.nav.skills"></h3>
-                <div class="h-1.5 w-24 bg-gradient-brand mx-auto rounded-full"></div>
-            </div>
+    <!-- Sections Loop -->
+    <template x-for="(section, idx) in ['about', 'skills', 'portfolio', 'behance', 'vimeo', 'github', 'experience', 'education', 'contact']">
+        <section :id="section" class="py-16 md:py-32 px-6" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
+            <div class="max-w-7xl mx-auto">
+                <h3 class="text-3xl md:text-5xl font-black mb-12 md:mb-20 text-center text-brand dark:text-accent uppercase tracking-widest px-4" x-text="t.nav[section]"></h3>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                <!-- Grouped Skills -->
-                <div class="card-blur p-8 rounded-2xl border-t-4 border-brand shadow-lg dark:shadow-none hover-lift"
-                     data-aos="fade-up" data-aos-delay="0">
-                    <h4 class="text-xl font-bold mb-6 flex items-center text-primary dark:text-white">
-                        <svg class="w-6 h-6 mr-2 rtl:ml-2 text-brand" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M11 3.055A9.001 9.001 0 1020.945 13H11V3.055z"></path><path d="M20.488 9H15V3.512A9.025 9.025 0 0120.488 9z"></path></svg>
-                        <span x-text="t.skills.cat1"></span>
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                        <template x-for="s in t.skills_list.strategy">
-                            <span class="px-4 py-2 bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-lg text-sm font-medium hover:border-brand/50 transition" x-text="s"></span>
-                        </template>
-                    </div>
+                <!-- About Content -->
+                <div x-show="section === 'about'" class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                    <p class="text-xl md:text-3xl leading-relaxed font-bold text-gray-600 dark:text-gray-200" x-text="t.about.summary"></p>
                 </div>
 
-                <div class="card-blur p-8 rounded-2xl border-t-4 border-accent shadow-lg dark:shadow-none hover-lift"
-                     data-aos="fade-up" data-aos-delay="100">
-                    <h4 class="text-xl font-bold mb-6 flex items-center text-primary dark:text-white">
-                        <svg class="w-6 h-6 mr-2 rtl:ml-2 text-brand dark:text-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"></path></svg>
-                        <span x-text="t.skills.cat2"></span>
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                        <template x-for="s in t.skills_list.creative">
-                            <span class="px-4 py-2 bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-lg text-sm font-medium hover:border-accent/50 transition" x-text="s"></span>
-                        </template>
-                    </div>
-                </div>
-
-                <div class="card-blur p-8 rounded-2xl border-t-4 border-primary/20 shadow-lg dark:shadow-none hover-lift"
-                     data-aos="fade-up" data-aos-delay="200">
-                    <h4 class="text-xl font-bold mb-6 flex items-center text-primary dark:text-white">
-                        <svg class="w-6 h-6 mr-2 rtl:ml-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        <span x-text="t.skills.cat3"></span>
-                    </h4>
-                    <div class="flex flex-wrap gap-2">
-                        <template x-for="s in t.skills_list.leadership">
-                            <span class="px-4 py-2 bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-lg text-sm font-medium hover:border-primary/50 transition" x-text="s"></span>
-                        </template>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Languages Sub-section -->
-            <div class="mt-20 max-w-3xl mx-auto">
-                <h4 class="text-2xl font-bold mb-8 text-center" x-text="t.lang_section.title"></h4>
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                    <template x-for="l in t.lang_section.items">
-                        <div class="card-blur p-6 rounded-xl flex justify-between items-center border border-white/5">
-                            <span class="font-bold text-primary dark:text-white" x-text="l.name"></span>
-                            <span class="text-gray-500 dark:text-gray-400 text-sm" x-text="l.level"></span>
+                <!-- Skills Content -->
+                <div x-show="section === 'skills'" class="grid grid-cols-1 md:grid-cols-3 gap-6 md:gap-8">
+                    <template x-for="(skills, cat, index) in t.skills_list" :key="cat">
+                        <div class="card-blur p-5 md:p-8 hover-lift text-start" data-aos="fade-up" :data-aos-delay="index * 200">
+                            <h4 class="text-lg md:text-xl font-black mb-6 text-brand dark:text-accent border-b border-brand/10 pb-4 flex items-center justify-between">
+                                <span x-text="t.skills_cats[cat]"></span>
+                                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            </h4>
+                            <div class="flex flex-wrap gap-2">
+                                <template x-for="s in skills" :key="s">
+                                    <span class="px-3 py-1.5 md:px-4 md:py-2 bg-black/5 dark:bg-white/5 rounded-xl text-[10px] md:text-sm font-black uppercase hover:bg-brand hover:text-white transition-all duration-300 cursor-default" x-text="s"></span>
+                                </template>
+                            </div>
                         </div>
                     </template>
                 </div>
-            </div>
-        </div>
-    </section>
 
-    <!-- Portfolio Section -->
-    <section id="portfolio" class="py-32 px-6 overflow-hidden transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="flex flex-col md:flex-row justify-between items-end mb-20 gap-8">
-                <div>
-                    <h3 class="text-brand dark:text-accent font-bold mb-4 uppercase tracking-[0.2em]" x-text="t.nav.portfolio"></h3>
-                    <h2 class="text-5xl font-bold text-primary dark:text-white" x-text="t.portfolio.title"></h2>
+                <!-- Strategic Portfolio Content -->
+                <div x-show="section === 'portfolio'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
+                    <template x-for="(proj, i) in t.portfolio_items" :key="i">
+                        <div class="group relative overflow-hidden rounded-[2rem] card-blur hover-lift shadow-xl h-[350px] md:h-[450px]" data-aos="zoom-in" :data-aos-delay="i*100">
+                            <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
+                            <img :src="proj.img" alt="Project" @error="handleImageError" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
+                            <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-6 md:p-10 flex flex-col justify-end text-start">
+                                <span class="text-accent text-[10px] md:text-xs font-black uppercase mb-2" x-text="proj.tags"></span>
+                                <h4 class="text-xl md:text-2xl font-black mb-4 text-white" x-text="proj.name"></h4>
+                                <a :href="proj.link" target="_blank" rel="noopener noreferrer" class="text-white border-b-2 border-brand font-bold inline-block w-fit text-sm" x-text="t.portfolio.view"></a>
+                            </div>
+                        </div>
+                    </template>
                 </div>
-                <div class="flex gap-4">
-                    <a href="https://behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="p-4 bg-primary/5 dark:bg-white/5 rounded-full hover:bg-brand hover:text-white transition-colors" title="Behance">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/>
-                        </svg>
-                    </a>
-                    <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="p-4 bg-primary/5 dark:bg-white/5 rounded-full hover:bg-brand hover:text-white transition-colors" title="Vimeo">
-                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                            <path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/>
-                        </svg>
-                    </a>
-                </div>
-            </div>
 
-            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-10">
-                <template x-for="(proj, i) in t.portfolio_items" :key="i">
-                    <div class="group relative overflow-hidden rounded-3xl bg-gray-100 dark:bg-gray-900 aspect-[4/5] card-blur border border-primary/5 dark:border-white/5 shadow-2xl transition-all hover-lift"
-                         data-aos="zoom-in-up" :data-aos-delay="i * 150">
-                        <img :src="proj.img" class="w-full h-full object-cover group-hover:scale-110 transition duration-700 opacity-60 grayscale group-hover:grayscale-0">
-                        <div class="absolute inset-0 bg-gradient-to-t from-offwhite dark:from-primary via-transparent to-transparent opacity-90 transition-opacity group-hover:opacity-100"></div>
-                        <div class="absolute bottom-0 p-8 w-full translate-y-4 group-hover:translate-y-0 transition duration-500">
-                            <span class="text-primary dark:text-offwhite text-xs font-bold uppercase tracking-widest mb-3 block opacity-70" x-text="proj.tags"></span>
-                            <h4 class="text-2xl font-bold mb-4 text-primary dark:text-white" x-text="proj.name"></h4>
-                            <p class="text-gray-600 dark:text-gray-400 text-sm mb-6 line-clamp-2" x-text="proj.desc"></p>
-                            <a :href="proj.link" target="_blank" rel="noopener noreferrer" class="inline-flex items-center text-brand font-bold hover:text-accent transition">
-                                <span x-text="t.portfolio.view_project"></span>
-                                <svg class="w-5 h-5 ml-2 rtl:mr-2 rtl:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                <!-- Behance CTA Content -->
+                <div x-show="section === 'behance'" class="max-w-5xl mx-auto">
+                    <div class="card-blur p-10 md:p-20 text-center hover-lift relative overflow-hidden group border-2 border-brand/20 min-h-[500px] flex items-center justify-center">
+                        <div class="absolute inset-0 z-0">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
+                            <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-primary/90"></div>
+                        </div>
+                        <div class="relative z-10 flex flex-col items-center">
+                            <div class="w-24 h-24 md:w-32 md:h-32 bg-brand text-white rounded-[2.5rem] flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(143,0,255,0.5)]">
+                                <svg class="w-12 h-12 md:w-16 md:h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg>
+                            </div>
+                            <h4 class="text-3xl md:text-5xl font-black mb-6 text-white" x-text="lang === 'ar' ? 'استكشف عالمي الإبداعي' : 'Explore My Creative Universe'"></h4>
+                            <p class="text-gray-300 mb-12 text-lg md:text-xl font-bold max-w-2xl mx-auto" x-text="lang === 'ar' ? 'انضم إليّ على منصة Behance لمشاهدة التفاصيل الكاملة لأحدث التصاميم والهويات البصرية.' : 'Join me on Behance to see full case studies of my latest designs and visual identities.'"></p>
+                            <a href="https://www.behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="group/btn inline-flex items-center space-x-4 rtl:space-x-reverse px-12 py-6 bg-brand text-white rounded-[2rem] font-black text-xl hover:scale-105 transition-all shadow-[0_20px_50px_rgba(143,0,255,0.4)]">
+                                <span x-text="lang === 'ar' ? 'اذهب للمعرض الكامل' : 'Go to Full Gallery'"></span>
+                                <svg class="w-6 h-6 transform group-hover/btn:translate-x-2 rtl:group-hover/btn:-translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" stroke-linecap="round" d="M13 5l7 7-7 7M5 12h15"></path></svg>
                             </a>
                         </div>
                     </div>
-                </template>
-            </div>
-        </div>
-    </section>
+                </div>
 
-    <!-- Education & Awards -->
-    <section class="py-32 px-6 bg-white dark:bg-[#0B1521] transition-colors">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-20">
-            <div data-aos="fade-right">
-                <h3 class="text-3xl font-bold mb-12 flex items-center text-primary dark:text-white">
-                    <span class="w-8 h-8 bg-brand rounded-lg flex items-center justify-center mr-4 rtl:ml-4 text-white">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M10.394 2.827a1 1 0 00-.788 0l-7 3a1 1 0 000 1.846l7 3a1 1 0 00.788 0l7-3a1 1 0 000-1.846l-7-3z"></path><path d="M6.783 10.975l-4.48 1.92a1 1 0 000 1.846l7 3a1 1 0 00.788 0l7-3a1 1 0 000-1.846l-4.48-1.92L10 13.5l-3.217-2.525z"></path></svg>
-                    </span>
-                    <span x-text="t.edu_section.title"></span>
-                </h3>
-                <div class="space-y-8">
-                    <template x-for="edu in t.edu_section.items">
-                        <div class="relative pl-6 border-l border-primary/10 dark:border-white/10 rtl:pl-0 rtl:pr-6 rtl:border-l-0 rtl:border-r">
-                            <div class="absolute -left-[5px] rtl:-left-auto rtl:-right-[5px] top-0 w-[10px] h-[10px] bg-brand rounded-full"></div>
-                            <span class="text-gray-500 dark:text-gray-400 text-xs font-bold" x-text="edu.date"></span>
-                            <h4 class="text-xl font-bold mt-1 text-primary dark:text-white" x-text="edu.title"></h4>
-                            <p class="text-gray-500 dark:text-gray-400 text-sm" x-text="edu.school"></p>
+                <!-- Vimeo Content -->
+                <div x-show="section === 'vimeo'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+                    <template x-for="(video, i) in vimeoVideos.slice(0, 3)" :key="i">
+                        <div class="group relative rounded-[2rem] overflow-hidden card-blur shadow-2xl" data-aos="fade-up" :data-aos-delay="i*100">
+                            <div class="aspect-video w-full bg-black">
+                                <iframe :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen></iframe>
+                            </div>
+                            <div class="p-6 text-start"><h4 class="text-lg md:text-xl font-black text-primary dark:text-white line-clamp-1" x-text="video.name"></h4></div>
                         </div>
                     </template>
-                </div>
-            </div>
-
-            <div data-aos="fade-left">
-                <h3 class="text-3xl font-bold mb-12 flex items-center text-primary dark:text-white">
-                    <span class="w-8 h-8 bg-accent rounded-lg flex items-center justify-center mr-4 rtl:ml-4 text-primary">
-                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"></path></svg>
-                    </span>
-                    <span x-text="t.awards_section.title"></span>
-                </h3>
-                <div class="space-y-6">
-                    <template x-for="award in t.awards_section.items">
-                        <div class="card-blur p-6 rounded-2xl border border-accent/10 flex items-center gap-4 shadow-md dark:shadow-none">
-                            <div class="text-3xl" x-text="award.icon"></div>
-                            <div>
-                                <h4 class="font-bold text-primary dark:text-white" x-text="award.title"></h4>
-                                <p class="text-gray-500 dark:text-gray-400 text-sm" x-text="award.desc"></p>
-                            </div>
-                        </div>
-                    </template>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" class="py-32 px-6 dark:bg-primary transition-colors">
-        <div class="max-w-7xl mx-auto">
-            <div class="grid lg:grid-cols-2 gap-20 items-center">
-                <div data-aos="fade-right">
-                    <h3 class="text-brand dark:text-accent font-bold mb-6 uppercase tracking-widest" x-text="t.contact.subtitle"></h3>
-                    <h2 class="text-5xl md:text-6xl font-bold mb-10 leading-tight text-primary dark:text-white" x-text="t.contact.title"></h2>
-
-                    <div class="space-y-8">
-                        <a href="mailto:iamsamialaa@gmail.com" target="_blank" rel="noopener noreferrer" class="flex items-center gap-6 group">
-                            <div class="w-16 h-16 rounded-2xl bg-brand/10 flex items-center justify-center text-brand group-hover:bg-brand group-hover:text-white transition-all shadow-md dark:shadow-none">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm" x-text="t.contact.email_label"></p>
-                                <p class="text-xl font-bold text-primary dark:text-white">iamsamialaa@gmail.com</p>
-                            </div>
-                        </a>
-                        <a href="tel:01019598330" target="_blank" rel="noopener noreferrer" class="flex items-center gap-6 group">
-                            <div class="w-16 h-16 rounded-2xl bg-brand/10 dark:bg-accent/10 flex items-center justify-center text-brand dark:text-accent group-hover:bg-accent group-hover:text-primary transition-all shadow-md dark:shadow-none">
-                                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
-                            </div>
-                            <div>
-                                <p class="text-gray-500 text-sm" x-text="t.contact.phone_label"></p>
-                                <p class="text-xl font-bold text-primary dark:text-white">01019598330</p>
-                            </div>
+                    <div x-show="vimeoVideos.length > 0" class="col-span-full text-center mt-12">
+                        <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 rtl:space-x-reverse px-8 py-4 bg-white/5 hover:bg-brand text-primary dark:text-white hover:text-white rounded-2xl font-black transition-all border border-black/5 dark:border-white/10 shadow-xl group">
+                            <span x-text="t.vimeo_more"></span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </div>
                 </div>
 
-                <div class="card-blur p-10 rounded-[2.5rem] border border-primary/10 dark:border-white/10 shadow-2xl dark:shadow-none transition-all" data-aos="fade-left">
-                    <form @submit.prevent="submitForm()" class="space-y-6" x-show="formStatus !== 'success'">
-                        <div class="grid md:grid-cols-2 gap-6">
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-3" x-text="t.contact.form_name"></label>
-                                <input type="text" required class="w-full bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-xl px-5 py-4 focus:border-accent outline-none transition text-primary dark:text-white">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-3" x-text="t.contact.form_email"></label>
-                                <input type="email" required class="w-full bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-xl px-5 py-4 focus:border-accent outline-none transition text-primary dark:text-white">
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block text-xs font-bold uppercase tracking-widest text-gray-500 mb-3" x-text="t.contact.form_msg"></label>
-                            <textarea rows="5" required class="w-full bg-primary/5 dark:bg-white/5 border border-primary/10 dark:border-white/10 rounded-xl px-5 py-4 focus:border-accent outline-none transition text-primary dark:text-white"></textarea>
-                        </div>
-                        <button type="submit"
-                                :disabled="formStatus === 'sending'"
-                                class="w-full bg-gradient-brand text-white font-bold py-5 rounded-xl hover:shadow-[0_0_30px_rgba(143,0,255,0.4)] transition-all flex items-center justify-center gap-2 disabled:opacity-50">
-                            <span x-text="formStatus === 'sending' ? '...' : t.contact.form_submit"></span>
-                            <svg x-show="formStatus !== 'sending'" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"></path></svg>
-                        </button>
-                    </form>
+                <!-- GitHub Content -->
+                <div x-show="section === 'github'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto text-start">
+                    <template x-for="(repo, i) in githubRepos.slice(0, 3)" :key="i">
+                        <a :href="repo.link" target="_blank" rel="noopener noreferrer" class="group p-6 md:p-8 card-blur hover-lift flex flex-col h-full relative overflow-hidden">
+                            <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity"><svg class="w-12 h-12 md:w-20 md:h-20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
+                            <span class="px-3 py-1 bg-brand/10 text-brand rounded-full text-[10px] font-black uppercase tracking-widest mb-4 w-fit" x-text="repo.lang"></span>
+                            <h4 class="text-xl font-black mb-3 text-primary dark:text-white group-hover:text-brand transition" x-text="repo.name"></h4>
+                            <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-3 flex-grow" x-text="repo.desc"></p>
+                        </a>
+                    </template>
+                    <div x-show="githubRepos.length > 0" class="col-span-full text-center mt-12">
+                        <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 rtl:space-x-reverse px-8 py-4 bg-white/5 hover:bg-brand text-primary dark:text-white hover:text-white rounded-2xl font-black transition-all border border-black/5 dark:border-white/10 shadow-xl group">
+                            <span x-text="t.github_more"></span>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                        </a>
+                    </div>
+                </div>
 
-                    <!-- Success Message -->
-                    <div x-show="formStatus === 'success'" class="text-center py-12" x-cloak>
-                        <div class="w-20 h-20 bg-accent/20 text-accent rounded-full flex items-center justify-center mx-auto mb-6">
-                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"></path></svg>
+                <!-- Career Content -->
+                <div x-show="section === 'experience'" class="max-w-5xl mx-auto text-start relative border-l-2 md:border-l-4 border-brand/20 ml-4 rtl:ml-0 rtl:mr-4 rtl:border-l-0 rtl:border-r-2 md:rtl:border-r-4 space-y-12">
+                    <template x-for="(exp, i) in t.experience" :key="i">
+                        <div class="relative pl-8 rtl:pl-0 rtl:pr-8">
+                            <div class="absolute -left-[7px] md:-left-[11px] rtl:-left-auto rtl:-right-[7px] md:rtl:-right-[11px] top-0 w-3.5 h-3.5 md:w-5 md:h-5 bg-accent rounded-full shadow-[0_0_15px_#3EF8C2]"></div>
+                            <div class="card-blur p-6 md:p-8 hover-lift shadow-lg">
+                                <span class="text-[10px] md:text-xs font-black text-gray-400 uppercase tracking-widest" x-text="exp.date"></span>
+                                <h4 class="text-xl md:text-2xl font-black mt-2 text-primary dark:text-white" x-text="exp.title"></h4>
+                                <div class="text-brand font-bold mb-4" x-text="exp.company"></div>
+                                <p class="text-sm text-gray-500 dark:text-gray-400 leading-relaxed" x-text="exp.desc"></p>
+                            </div>
                         </div>
-                        <h3 class="text-2xl font-bold mb-2 text-primary dark:text-white" x-text="t.contact.success_msg"></h3>
+                    </template>
+                </div>
+
+                <!-- Education Content -->
+                <div x-show="section === 'education'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8 max-w-7xl mx-auto text-start">
+                    <template x-for="edu in t.edu_section.items" :key="edu.title">
+                        <div class="card-blur p-6 md:p-8 hover-lift border-l-4 border-brand h-full">
+                            <span class="text-brand font-black text-xs md:text-sm uppercase tracking-tighter" x-text="edu.date"></span>
+                            <h4 class="text-lg md:text-2xl font-black mt-2 text-primary dark:text-white" x-text="edu.title"></h4>
+                            <p class="text-gray-500 dark:text-gray-400 font-bold mt-1" x-text="edu.school"></p>
+                        </div>
+                    </template>
+                </div>
+
+                <!-- Contact Content -->
+                <div x-show="section === 'contact'" class="max-w-6xl mx-auto" data-aos="fade-up">
+                    <div class="grid lg:grid-cols-3 gap-10 md:gap-16">
+                        <div class="lg:col-span-1 space-y-10 text-start">
+                            <div><h4 class="text-2xl font-black mb-4 text-brand dark:text-accent" x-text="t.contact.direct_title"></h4><p class="text-gray-500 dark:text-gray-400 font-bold" x-text="t.contact.direct_desc"></p></div>
+                            <div class="space-y-6">
+                                <a href="mailto:iamsamialaa@gmail.com" class="flex items-center space-x-4 rtl:space-x-reverse group p-4 rounded-2xl bg-white dark:bg-white/5 shadow-lg hover:bg-brand hover:text-white transition duration-300">
+                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                                    <div class="flex-1 truncate text-sm font-bold">iamsamialaa@gmail.com</div>
+                                </a>
+                                <a href="tel:01019598330" class="flex items-center space-x-4 rtl:space-x-reverse group p-4 rounded-2xl bg-white dark:bg-white/5 shadow-lg hover:bg-brand hover:text-white transition duration-300">
+                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                                    <div class="flex-1 text-sm font-bold">01019598330</div>
+                                </a>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-2 card-blur p-6 md:p-12 shadow-2xl text-start">
+                            <form @submit.prevent="submitForm()" class="space-y-6" x-show="formStatus !== 'success'">
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-6">
+                                    <input type="text" required x-model="formData.name" :placeholder="t.contact.form_name" class="w-full bg-black/5 dark:bg-white/5 rounded-2xl p-5 outline-none focus:ring-4 focus:ring-brand/20 transition font-bold">
+                                    <input type="email" required x-model="formData.email" :placeholder="t.contact.form_email" class="w-full bg-black/5 dark:bg-white/5 rounded-2xl p-5 outline-none focus:ring-4 focus:ring-brand/20 transition font-bold">
+                                </div>
+                                <div class="space-y-4">
+                                    <p class="font-black text-brand dark:text-accent text-sm uppercase tracking-widest" x-text="t.contact.form_services_title"></p>
+                                    <div class="flex flex-wrap gap-2 md:gap-3">
+                                        <template x-for="service in t.contact.services" :key="service">
+                                            <label class="cursor-pointer group">
+                                                <input type="checkbox" :value="service" x-model="formData.services" class="hidden peer">
+                                                <span class="block px-4 py-2 md:px-6 md:py-3 rounded-2xl border-2 border-black/5 dark:border-white/5 bg-black/5 dark:bg-white/5 peer-checked:border-brand peer-checked:bg-brand peer-checked:text-white transition-all duration-300 text-[10px] md:text-sm font-black uppercase tracking-wider text-gray-500 dark:text-gray-400 group-hover:border-brand/50" x-text="service"></span>
+                                            </label>
+                                        </template>
+                                    </div>
+                                </div>
+                                <textarea required x-model="formData.message" :placeholder="t.contact.form_msg" rows="5" class="w-full bg-black/5 dark:bg-white/5 rounded-2xl p-5 outline-none focus:ring-4 focus:ring-brand/20 transition font-bold"></textarea>
+                                <button type="submit" class="w-full bg-gradient-brand text-white font-black py-5 rounded-2xl shadow-xl hover:opacity-90 transition text-lg flex items-center justify-center space-x-3 rtl:space-x-reverse">
+                                    <span x-text="t.contact.form_submit"></span>
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                </button>
+                            </form>
+                            <div x-show="formStatus === 'success'" class="text-center py-10" x-cloak><div class="w-20 h-20 bg-accent/20 text-accent rounded-full flex items-center justify-center mx-auto mb-6 text-4xl">✓</div><p class="text-xl md:text-2xl font-black" x-text="t.contact.success_msg"></p></div>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
+    </template>
 
-    <footer class="py-20 px-6 border-t border-primary/5 dark:border-white/5 text-center bg-gray-50 dark:bg-[#070e16] transition-colors">
+    <footer class="py-20 px-6 border-t border-black/5 dark:border-white/5 bg-black/5 dark:bg-black/40">
         <div class="max-w-7xl mx-auto">
-            <div class="mb-8 flex justify-center">
-                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Sami Alaa Logo" class="h-12 w-auto">
+            <div class="grid grid-cols-2 md:grid-cols-3 gap-x-8 gap-y-12 mb-16 text-start">
+                <div class="col-span-1">
+                    <h4 class="font-black text-lg mb-6 text-brand" x-text="t.footer.links_title"></h4>
+                    <ul class="space-y-4 font-bold text-gray-500">
+                        <template x-for="(val, key) in t.nav" :key="key">
+                            <li><a :href="'#'+key" class="hover:text-brand transition" x-text="val"></a></li>
+                        </template>
+                    </ul>
+                </div>
+                <div class="col-span-1">
+                    <h4 class="font-black text-lg mb-6 text-brand" x-text="t.footer.contact_title"></h4>
+                    <ul class="space-y-4 font-bold text-gray-500">
+                        <li><a href="mailto:iamsamialaa@gmail.com" class="truncate block">iamsamialaa@gmail.com</a></li>
+                        <li><a href="tel:01019598330">01019598330</a></li>
+                    </ul>
+                </div>
+                <div class="col-span-2 md:col-span-1 flex flex-col items-center md:items-start">
+                    <h4 class="font-black text-lg mb-6 text-brand" x-text="t.footer.social_title"></h4>
+                    <div class="flex flex-wrap justify-center md:justify-start gap-4">
+                        <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                        <a href="https://behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg></a>
+                        <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/></svg></a>
+                        <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                    </div>
+                </div>
             </div>
-            <div class="flex justify-center gap-8 mb-12">
-                <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-accent transition-colors" title="LinkedIn">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
-                </a>
-                <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-accent transition-colors" title="Vimeo">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/>
-                    </svg>
-                </a>
-                <a href="https://behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="text-gray-400 hover:text-accent transition-colors" title="Behance">
-                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24">
-                        <path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/>
-                    </svg>
-                </a>
+            <div class="pt-16 border-t border-black/5 dark:border-white/5 flex flex-col md:flex-row justify-between items-center text-center md:text-start gap-8">
+                <div class="flex-shrink-0"><img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-16 md:h-24 w-auto transition-transform hover:scale-110"></div>
+                <div class="flex flex-col space-y-2 text-gray-500 font-bold uppercase tracking-widest text-xs md:text-sm">
+                    <p class="text-base md:text-xl font-black text-primary dark:text-offwhite normal-case" x-text="t.footer.tagline"></p>
+                    <p x-text="t.footer.rights + ' ' + new Date().getFullYear()"></p>
+                    <p class="italic text-[10px] opacity-60">SAMI ALAA &copy; <span x-text="new Date().getFullYear()"></span></p>
+                </div>
             </div>
-            <p class="text-gray-500 text-sm" x-text="t.footer.rights"></p>
         </div>
     </footer>
 
-    <!-- Scroll to Top Button -->
-    <button @click="window.scrollTo({top: 0, behavior: 'smooth'})"
-            x-show="showScrollTop"
-            x-transition:enter="transition ease-out duration-300"
-            x-transition:enter-start="opacity-0 translate-y-10"
-            x-transition:enter-end="opacity-100 translate-y-0"
-            x-transition:leave="transition ease-in duration-300"
-            x-transition:leave-start="opacity-100 translate-y-0"
-            x-transition:leave-end="opacity-0 translate-y-10"
-            class="fixed bottom-8 left-8 z-[60] p-4 bg-brand text-white rounded-2xl shadow-2xl hover:bg-accent hover:text-primary transition-all duration-300 group"
-            x-cloak>
-        <svg class="w-6 h-6 transform group-hover:-translate-y-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path>
-        </svg>
-    </button>
+    <!-- Floating UI -->
+    <div class="fixed bottom-6 right-6 md:bottom-10 md:right-10 flex flex-col space-y-4 z-[90]">
+        <a href="https://wa.me/201019598330" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-16 md:h-16 bg-[#25D366] text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition active:scale-95 group border-4 border-white dark:border-primary">
+            <svg class="w-7 h-7 md:w-9 md:h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        </a>
+        <button @click="window.scrollTo({top:0, behavior:'smooth'})" x-show="showScrollTop" x-transition class="w-12 h-12 md:w-16 md:h-16 bg-brand text-white rounded-2xl shadow-2xl flex items-center justify-center font-black text-2xl hover:scale-110 transition active:scale-95 border-4 border-white dark:border-primary">↑</button>
+    </div>
 
-    <!-- Logic Script -->
     <script>
         function portfolio() {
             return {
-                lang: 'ar',
-                dir: 'rtl',
                 theme: localStorage.getItem('theme') || 'system',
-                mobileMenuOpen: false,
-                formStatus: 'idle', // idle, sending, success
-                showScrollTop: false,
-                get isDark() {
-                    if (this.theme === 'system') return window.matchMedia('(prefers-color-scheme: dark)').matches;
-                    return this.theme === 'dark';
-                },
-                toggleTheme() {
-                    const themes = ['system', 'light', 'dark'];
-                    const currentIdx = themes.indexOf(this.theme);
-                    this.theme = themes[(currentIdx + 1) % themes.length];
-                    localStorage.setItem('theme', this.theme);
-                    this.applyTheme();
-                },
-                applyTheme() {
-                    if (this.isDark) document.documentElement.classList.add('dark');
-                    else document.documentElement.classList.remove('dark');
+                langState: localStorage.getItem('lang') || 'system',
+                lang: 'ar', dir: 'rtl', mobileMenuOpen: false, showScrollTop: false, formStatus: 'idle', activeSection: 'hero',
+                loadingVimeo: true, loadingGitHub: true, vimeoVideos: [], githubRepos: [],
+                handleImageError(e) { e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800'; e.target.classList.add('opacity-40'); },
+                formData: { name: '', email: '', message: '', services: [] },
+                get isDark() { return this.theme==='dark' || (this.theme==='system' && window.matchMedia('(prefers-color-scheme: dark)').matches); },
+                toggleTheme() { const th=['system','light','dark']; this.theme=th[(th.indexOf(this.theme)+1)%3]; localStorage.setItem('theme',this.theme); this.applyTheme(); },
+                applyTheme() { document.documentElement.classList.toggle('dark', this.isDark); },
+                toggleLang() { const langs=['system','ar','en']; this.langState=langs[(langs.indexOf(this.langState)+1)%3]; localStorage.setItem('lang', this.langState); this.applyLang(); },
+                applyLang() {
+                    if (this.langState === 'system') { this.lang = navigator.language.startsWith('ar') ? 'ar' : 'en'; } else { this.lang = this.langState; }
+                    this.dir = (this.lang === 'ar') ? 'rtl' : 'ltr'; document.title = this.t.title;
                 },
                 submitForm() {
-                    this.formStatus = 'sending';
-                    setTimeout(() => {
-                        this.formStatus = 'success';
-                        setTimeout(() => this.formStatus = 'idle', 5000);
-                    }, 1500);
+                    const text = `${this.lang === 'ar' ? 'مرحباً سامي، أنا ' : 'Hi Sami, I am '}${this.formData.name}\n${this.lang === 'ar' ? 'إيميلي: ' : 'Email: '}${this.formData.email}\n${this.lang === 'ar' ? 'رسالتي: ' : 'Message: '}${this.formData.message}`;
+                    window.open(`https://wa.me/201019598330?text=${encodeURIComponent(text)}`, '_blank');
+                    this.formStatus = 'success'; this.formData = { name: '', email: '', message: '', services: [] };
+                    setTimeout(() => this.formStatus = 'idle', 5000);
+                },
+                async fetchVimeo() {
+                    try {
+                        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent('https://vimeo.com/iamsamialaa/videos/rss')}&t=${Date.now()}`);
+                        const data = await response.json();
+                        if (data && data.status === 'ok') { this.vimeoVideos = data.items.map(item => ({ name: item.title, id: item.link.split('/').pop() })); }
+                    } catch (e) { console.error("Vimeo failed", e); } finally { this.loadingVimeo = false; }
+                },
+                async fetchGitHub() {
+                    try {
+                        const response = await fetch('https://api.github.com/users/iamsamialaadev/repos?sort=updated&per_page=6');
+                        const data = await response.json();
+                        if (Array.isArray(data)) { this.githubRepos = data.map(repo => ({ name: repo.name, link: repo.html_url, desc: repo.description || '', lang: repo.language || 'Code' })); }
+                    } catch (e) { console.error("GitHub failed", e); } finally { this.loadingGitHub = false; }
+                },
+                init() {
+                    this.applyTheme(); this.applyLang();
+                    Promise.all([this.fetchVimeo(), this.fetchGitHub()]).then(() => { this.$nextTick(() => AOS.refresh()); });
+                    this.$watch('mobileMenuOpen', value => document.body.style.overflow = value ? 'hidden' : '');
+                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (this.theme === 'system') this.applyTheme(); });
+                    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) this.activeSection = entry.target.id; }); }, { threshold: 0.2, rootMargin: "-20% 0px -20% 0px" });
+                    document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
+                    AOS.init({ duration: 1000, once: true, offset: 50, easing: 'ease-out-cubic' });
+                    window.addEventListener('scroll', () => {
+                        const y = window.scrollY; this.showScrollTop = y > 500;
+                        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+                        document.getElementById("scroll-progress").style.width = (y / height) * 100 + "%";
+                        const nav = document.getElementById('main-nav');
+                        if (nav) { if (y > 50) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
+                    }, { passive: true });
                 },
                 translations: {
                     ar: {
-                        theme_title: 'تبديل المظهر',
-                        title: 'سامي علاء سامي | خبير تسويق واستراتيجية علامات تجارية',
-                        nav: {
-                            about: 'من أنا',
-                            skills: 'المهارات',
-                            experience: 'الخبرة',
-                            portfolio: 'الأعمال',
-                            contact: 'اتصل بي'
-                        },
-                        hero: {
-                            status: 'متاح للمشاريع الجديدة',
-                            greeting: 'مرحباً، أنا',
-                            name: 'سامي علاء سامي',
-                            role: 'Sales & Marketing Manager | Creative Strategist',
-                            description: 'أقوم ببناء العلامات التجارية، قيادة الفرق، وإطلاق المنتجات الرقمية. أعمل في نقطة التقاء التسويق والتكنولوجيا لتحويل الأفكار إلى تجارب رقمية قوية.',
-                            cta_work: 'عرض أعمالي',
-                            cta_contact: 'تحدث معي',
-                            quote: "«أبني أنظمة تجارية، لا مجرد تصاميم بصرية»"
-                        },
-                        about: {
-                            summary: "لا أصمم فقط — أنا أبني العلامات التجارية، أقود الفرق، وأطلق منتجات رقمية. أعمل في نقطة التقاء البراندنج، استراتيجية التسويق، المبيعات، والتكنولوجيا، لمساعدة الشركات على تحويل الأفكار إلى علامات تجارية قوية وتجارب رقمية ذات معنى وأنظمة تسويقية قابلة للتوسع."
-                        },
-                        skills: {
-                            cat1: "الإدارة والاستراتيجية",
-                            cat2: "الإبداع والتصميم",
-                            cat3: "القيادة والتطوير"
-                        },
+                        lang_title: 'اللغة', theme_title: 'المظهر',
+                        title: 'سامي علاء سامي | استراتيجي إبداعي وخبير مبيعات',
+                        nav: { about:'عني', skills:'المهارات', portfolio:'الأعمال الريادية', behance:'معرض التصاميم', vimeo:'الإنتاج المرئي', github:'المشاريع البرمجية', experience:'المسار المهني', education:'التعليم', contact:'تواصل معي' },
+                        hero: { greeting:'مرحباً بك، أنا', name:'سامي علاء سامي', status:'متاح للتعاون الإبداعي', role:'مدير مبيعات وتسويق | استراتيجي إبداعي | مطور تطبيقات', cta_work:'أعمالي الريادية', cta_cv:'تحميل السيرة الذاتية', cta_contact:'لنبدأ العمل' },
+                        about: { summary: "لا أكتفي بالتصميم؛ أنا أبني كيانات تجارية متكاملة. أعمل في نقطة التقاء الاستراتيجية، الابتكار الإبداعي، وتكنولوجيا الحلول الرقمية." },
+                        skills_cats: { strategy:"الإدارة والاستراتيجية", creative:"التصميم والهوية البصرية", leadership:"القيادة وتطوير الأعمال" },
                         skills_list: {
-                            strategy: ["Sales & Marketing", "Brand Strategy", "Creative Strategy", "Market Research", "Digital Marketing"],
-                            creative: ["Visual Identity", "Marketing Campaigns", "UI/UX Design", "Content Strategy", "Advertising"],
-                            leadership: ["Team Leadership", "HR Supervision", "Product Development", "Innovation", "Project Management"]
-                        },
-                        lang_section: {
-                            title: "اللغات",
-                            items: [
-                                { name: "العربية", level: "اللغة الأم" },
-                                { name: "الإنجليزية", level: "احترافي" },
-                                { name: "الإسبانية", level: "مبتدئ" }
-                            ]
+                            strategy: ["المبيعات والتسويق", "استراتيجية العلامة التجارية", "اختراق النمو (Growth Hacking)", "تحليل السوق"],
+                            creative: ["الهوية البصرية", "هيكلة تجربة المستخدم UI/UX", "الحملات الإعلانية", "استراتيجية المحتوى"],
+                            leadership: ["بناء الفرق", "إدارة العمليات (HR)", "إطلاق المنتجات", "الابتكار في الأعمال"]
                         },
                         experience: [
-                            { date: "يونيو 2026 - الآن", title: "Founder & CEO", company: "Cashly App", location: "مصر", desc: "تأسيس وتطوير Cashly من الفكرة وحتى التحضير للإطلاق.", points: ["قيادة التوجه التقني", "بناء الهوية البصرية", "استراتيجية الإطلاق"] },
-                            { date: "يونيو 2026 - الآن", title: "Sales & Marketing Manager", company: "Petra Concrete", location: "الإقليمي", desc: "قيادة استراتيجيات المبيعات والتسويق في 3 دول.", points: ["إدارة فرق المبيعات", "تطوير سير العمل", "توليد العملاء"] },
-                            { date: "مايو 2026 - الآن", title: "HR Operations Supervisor", company: "Petra Concrete", location: "الإقليمي", desc: "الإشراف على عمليات الموارد البشرية اليومية.", points: ["متابعة شؤون الموظفين", "تنسيق العمليات الإقليمية"] },
-                            { date: "فبراير 2026 - الآن", title: "Creative Brand Director", company: "Reaya Medical Labs", location: "مصر", desc: "قيادة البراندنج الكامل للمختبرات الطبية.", points: ["تصميم الهوية البصرية", "إدارة السوشيال ميديا"] },
-                            { date: "أغسطس 2021 - الآن", title: "Freelance Designer", company: "Freelance", location: "مصر", desc: "تطوير هويات تجارية ومواد تسويقية.", points: ["من الفكرة للتسليم", "استشارات البراندنج"] },
-                            { date: "2024 - 2026", title: "Brand Director", company: "Al-Shifa Center", location: "مصر", desc: "بناء هوية متسقة وحضور رقمي للمركز.", points: ["تطوير البراند", "الاستراتيجية"] },
-                            { date: "2021 - 2024", title: "Founder & CEO", company: "The Shark", location: "مصر", desc: "مبادرة تعليمية للاستزراع المائي.", points: ["المحتوى التعليمي", "الهوية البصرية"] }
+                            { date: "يونيو 2026", title: "Founder & CEO", company: "Cashly", desc: "قيادة الرؤية المستقبلية لمنصة كاشلي، أول منظومة مالية ذكية مدعومة بالذكاء الاصطناعي لإعادة صياغة التعاملات المالية." },
+                            { date: "يونيو 2026", title: "Sales & Marketing Manager", company: "Petra Concrete", desc: "توجيه دفة التسويق والمبيعات في 3 أسواق إقليمية وبناء استراتيجيات التوسع." },
+                            { date: "مايو 2026", title: "HR Operations Supervisor", company: "Petra Concrete", desc: "هيكلة العمليات الإدارية وتحسين بيئة العمل لرفع كفاءة الأداء المؤسسي." },
+                            { date: "مارس 2026", title: "Marketing Specialist", company: "Petra Concrete", desc: "تنفيذ حملات تسويقية مستهدفة لتعزيز الوعي بالعلامة التجارية في قطاع الخرسانة." },
+                            { date: "فبراير 2026", title: "Creative Brand Director", company: "Reaya Labs", desc: "بناء الهوية البصرية المتكاملة للمختبرات الطبية بما يضمن التميز والموثوقية." },
+                            { date: "أغسطس 2021 - الآن", title: "Freelance Brand Consultant", company: "Independent", desc: "استشارات وبناء هويات تجارية لأكثر من 50 عميل في مختلف الصناعات." },
+                            { date: "2024 - 2026", title: "Brand Director", company: "Al-Shifa Center", desc: "إدارة الحضور الرقمي والمكانة الذهنية للعلامة الطبية بأسلوب ابتكاري." }
                         ],
-                        portfolio: { title: "مشاريع مختارة", view_project: "مشاهدة المشروع" },
-                        portfolio_items: [
-                            { name: "Cashly Fintech", tags: "Fintech", desc: "منصة مالية رقمية متكاملة.", link: "https://bit.ly/SamuraiProtiflio", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800" },
-                            { name: "XpertOo", tags: "Business", desc: "حلول أعمال وأدوات ذكية.", link: "https://behance.net/iamsamialaa", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" },
-                            { name: "AquaExpert", tags: "Mobile App", desc: "تطبيق مرشح لجوائز الابتكار.", link: "https://vimeo.com/iamsamialaa", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc48?w=800" }
-                        ],
-                        edu_section: {
-                            title: "التعليم والتدريب",
-                            items: [
-                                { date: "2020 - 2024", title: "بكالوريوس الاستزراع المائي", school: "جامعة العريش" },
-                                { date: "2024 - 2025", title: "دبلومة الفريلانس", school: "ITIDA" },
-                                { date: "2023", title: "Flutter Track", school: "ITI" }
-                            ]
-                        },
-                        awards_section: {
-                            title: "الجوائز والتقدير",
-                            items: [
-                                { icon: "🎓", title: "الطالب المثالي", desc: "جمعية الاستزراع المائي 2024" },
-                                { icon: "🥇", title: "الأول على الدفعة", desc: "جامعة العريش" }
-                            ]
-                        },
-                        contact: {
-                            subtitle: "تواصل معي",
-                            title: "لنبدأ شيئاً عظيماً",
-                            email_label: "راسلني",
-                            phone_label: "اتصل بي",
-                            form_name: "الاسم",
-                            form_email: "الإيميل",
-                            form_msg: "الرسالة",
-                            form_submit: "إرسال",
-                            success_msg: "تم الإرسال بنجاح! سأتواصل معك قريباً."
-                        },
-                        footer: { rights: "© 2024 جميع الحقوق محفوظة لسامي علاء سامي" }
+                        portfolio: { view: "استعرض المشروع" },
+                        vimeo_more: "المزيد من الإنتاج المرئي",
+                        github_more: "تصفح مستودعات الأكواد",
+                        portfolio_items: [{ name: "Cashly Global", tags: "AI / Fintech / Smart Systems", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }],
+                        edu_section: { items: [
+                            { date:"2020 - 2024", title:"بكالوريوس العلوم (Mariculture)", school:"جامعة العريش" },
+                            { date:"2024 - 2025", title:"دبلومة الفريلانس الاحترافي", school:"وزارة الاتصالات - ITIDA" },
+                            { date:"أغسطس 2023", title:"تدريب مكثف - Flutter Track", school:"معهد تكنولوجيا المعلومات (ITI)" }
+                        ] },
+                        contact: { title: "تواصل معي مباشرة", form_name: "الاسم الكريم", form_email: "البريد الإلكتروني", form_msg: "كيف يمكنني مساعدتك؟", form_submit: "إرسال عبر واتساب", success_msg: "تم استلام رسالتك! سيتم توجيهك الآن لمتابعة النقاش عبر واتساب.", form_services_title: "ما هي الخدمة التي تهتم بها؟", services: ["استراتيجية علامة تجارية", "تصميم الهوية البصرية", "تطوير تطبيقات UI/UX", "استشارات نمو ومبيعات"], direct_title: "قنوات التواصل", direct_desc: "أنا متاح دائماً للنقاش حول المشاريع الطموحة.", email_label: "راسلني إلكترونياً", phone_label: "اتصال مباشر", location_label: "المقر الرئيسي", location_val: "جمهورية مصر العربية" },
+                        footer: { tagline: "نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية.", links_title: "روابط سريعة", contact_title: "تواصل", social_title: "تابعني برمجياً وفنياً", rights: "© جميع الحقوق محفوظة" }
                     },
                     en: {
-                        theme_title: 'Toggle Theme',
-                        title: 'Sami Alaa Sami | Marketing & Brand Strategist',
-                        nav: {
-                            about: 'About',
-                            skills: 'Skills',
-                            experience: 'Experience',
-                            portfolio: 'Work',
-                            contact: 'Contact'
-                        },
-                        hero: {
-                            status: 'Available for projects',
-                            greeting: "Hi, I'm",
-                            name: 'Sami Alaa Sami',
-                            role: 'Sales & Marketing Manager | Creative Strategist',
-                            description: "I build brands, lead teams, and launch digital products. I work at the intersection of marketing and tech to transform ideas into digital experiences.",
-                            cta_work: 'View Work',
-                            cta_contact: "Let's Talk",
-                            quote: "“I build business systems, not just visuals.”"
-                        },
-                        about: {
-                            summary: "I don't just design — I build brands, lead teams, and launch digital products. I work at the intersection of branding, marketing strategy, sales, and technology, helping companies transform ideas into powerful brands and meaningful digital experiences."
-                        },
-                        skills: {
-                            cat1: "Strategy",
-                            cat2: "Creative",
-                            cat3: "Leadership"
-                        },
+                        title: 'Sami Alaa Sami | Creative Strategist & Marketing Expert',
+                        nav: { about:'About', skills:'Expertise', portfolio:'Ventures', behance:'Behance', vimeo:'Vimeo', github:'Dev Projects', experience:'Experience', education:'Education', contact:'Contact' },
+                        hero: { greeting:"Welcome, I'm", name:'Sami Alaa Sami', status:'Open for Collaboration', role:'Sales & Marketing Manager | Creative Strategist | App Developer', cta_work:'View Ventures', cta_cv:'Download CV', cta_contact:'Let\'s Connect' },
+                        about: { summary: "I don't just design; I architect business ecosystems. I work at the intersection of marketing strategy, creative innovation, and digital technology." },
+                        skills_cats: { strategy:"Management & Strategy", creative:"Design & Visual Identity", leadership:"Leadership & Business Dev" },
                         skills_list: {
-                            strategy: ["Sales & Marketing", "Brand Strategy", "Creative Strategy", "Market Research", "Digital Marketing"],
-                            creative: ["Visual Identity", "Marketing Campaigns", "UI/UX Design", "Content Strategy", "Advertising"],
-                            leadership: ["Team Leadership", "HR Supervision", "Product Development", "Innovation", "Project Management"]
-                        },
-                        lang_section: {
-                            title: "Languages",
-                            items: [
-                                { name: "Arabic", level: "Native" },
-                                { name: "English", level: "Professional" },
-                                { name: "Spanish", level: "Elementary" }
-                            ]
+                            strategy: ["Sales & Marketing", "Brand Strategy", "Growth Hacking", "Market Analysis"],
+                            creative: ["Visual Identity", "UI/UX Architecture", "Ad Campaigns", "Content Strategy"],
+                            leadership: ["Team Building", "HR Operations", "Product Launch", "Business Innovation"]
                         },
                         experience: [
-                            { date: "June 2026 - Present", title: "Founder & CEO", company: "Cashly App", location: "Egypt", desc: "Founded and developed Cashly from idea to launch prep.", points: ["Tech Direction", "Identity Building", "Launch Strategy"] },
-                            { date: "June 2026 - Present", title: "Sales & Marketing Manager", company: "Petra Concrete", location: "Regional", desc: "Leading strategies across Egypt, KSA, and UAE.", points: ["Team Management", "Workflow Dev", "Lead Gen"] },
-                            { date: "May 2026 - Present", title: "HR Operations Supervisor", company: "Petra Concrete", location: "Regional", desc: "Supervising daily HR operations.", points: ["Personnel Management", "Regional Coordination"] },
-                            { date: "Feb 2026 - Present", title: "Creative Brand Director", company: "Reaya Medical Labs", location: "Egypt", desc: "Full branding for medical lab chain.", points: ["Identity Design", "Social Media"] },
-                            { date: "Aug 2021 - Present", title: "Freelance Designer", company: "Independent", location: "Egypt", desc: "Brand identities for various industries.", points: ["Concept to Delivery", "Brand Consultation"] },
-                            { date: "2024 - 2026", title: "Brand Director", company: "Al-Shifa Center", location: "Egypt", desc: "Consistent identity and digital presence.", points: ["Brand Dev", "Strategy"] },
-                            { date: "2021 - 2024", title: "Founder & CEO", company: "The Shark", location: "Egypt", desc: "Aquaculture education initiative.", points: ["Content Strategy", "Identity Building"] }
+                            { date: "June 2026", title: "Founder & CEO", company: "Cashly", desc: "Leading the vision for Cashly, an AI-powered financial ecosystem designed to revolutionize modern banking." },
+                            { date: "June 2026", title: "Sales & Marketing Manager", company: "Petra Concrete", desc: "Orchestrating regional marketing efforts across 3 countries." },
+                            { date: "May 2026", title: "HR Operations Supervisor", company: "Petra Concrete", desc: "Structuring administrative workflows and optimizing workplace environments." },
+                            { date: "March 2026", title: "Marketing Specialist", company: "Petra Concrete", desc: "Executing data-driven marketing campaigns." },
+                            { date: "Feb 2026", title: "Creative Brand Director", company: "Reaya Labs", desc: "Full branding architecture for medical institutions." },
+                            { date: "2021 - Present", title: "Brand Consultant", company: "Independent", desc: "Designing comprehensive brand identities for 50+ clients." },
+                            { date: "2024 - 2026", title: "Brand Director", company: "Al-Shifa Center", desc: "Managing digital presence and brand positioning." }
                         ],
-                        portfolio: { title: "Featured Projects", view_project: "View Project" },
-                        portfolio_items: [
-                            { name: "Cashly Fintech", tags: "Fintech", desc: "Integrated digital financial platform.", link: "https://bit.ly/SamuraiProtiflio", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800" },
-                            { name: "XpertOo", tags: "Business", desc: "Smart tools and business solutions.", link: "https://behance.net/iamsamialaa", img: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800" },
-                            { name: "AquaExpert", tags: "Mobile App", desc: "Award-nominated monitoring app.", link: "https://vimeo.com/iamsamialaa", img: "https://images.unsplash.com/photo-1558494949-ef010cbdcc48?w=800" }
-                        ],
-                        edu_section: {
-                            title: "Education",
-                            items: [
-                                { date: "2020 - 2024", title: "B.Sc. in Mariculture", school: "Arish University" },
-                                { date: "2024 - 2025", title: "ITIDA Diploma", school: "Digital Arts" },
-                                { date: "2023", title: "ITI Training", school: "Flutter Dev" }
-                            ]
-                        },
-                        awards_section: {
-                            title: "Honors & Awards",
-                            items: [
-                                { icon: "🎓", title: "Ideal Student", desc: "Aquaculture Society 2024" },
-                                { icon: "🥇", title: "Ranked 1st", desc: "Arish University" }
-                            ]
-                        },
-                        contact: {
-                            subtitle: "Get in touch",
-                            title: "Let's Start Something Great",
-                            email_label: "Email me",
-                            phone_label: "Call me",
-                            form_name: "Name",
-                            form_email: "Email",
-                            form_msg: "Message",
-                            form_submit: "Send",
-                            success_msg: "Sent successfully! I'll get back to you soon."
-                        },
-                        footer: { rights: "© 2024 All rights reserved for Sami Alaa Sami" }
+                        portfolio: { view: "View Project" },
+                        vimeo_more: "Watch More Videos",
+                        github_more: "View Code Repos",
+                        portfolio_items: [{ name: "Cashly Global", tags: "AI / Fintech / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }],
+                        edu_section: { items: [
+                            { date:"2020 - 2024", title:"B.Sc. in Mariculture", school:"Arish University" },
+                            { date:"2024 - 2025", title:"Professional Freelancing Diploma", school:"ITIDA - Ministry of Communications" },
+                            { date:"Aug 2023", title:"Intensive Flutter Training", school:"Information Technology Institute (ITI)" }
+                        ] },
+                        contact: { title: "Direct Contact", form_name: "Full Name", form_email: "Email Address", form_msg: "How can I help you?", form_submit: "Send via WhatsApp", success_msg: "Thank you! Redirecting you to WhatsApp.", form_services_title: "What service are you interested in?", services: ["Brand Strategy", "Visual Identity Design", "UI/UX App Development", "Growth & Sales Consulting"], direct_title: "Channels", direct_desc: "Always open to discussing ambitious projects.", email_label: "Send an Email", phone_label: "Direct Call", location_label: "Base", location_val: "Egypt" },
+                        footer: { tagline: "Building business systems, not just visuals.", links_title: "Navigation", contact_title: "Reach Out", social_title: "Follow My Work", rights: "© All rights reserved" }
                     }
                 },
-                get t() {
-                    return this.translations[this.lang];
-                },
-                toggleLang() {
-                    this.lang = this.lang === 'ar' ? 'en' : 'ar';
-                    this.dir = this.lang === 'ar' ? 'rtl' : 'ltr';
-                    document.title = this.t.title;
-                    AOS.refresh();
-                },
-                init() {
-                    AOS.init({
-                        duration: 1000,
-                        once: true,
-                        offset: 100,
-                        easing: 'ease-out-cubic'
-                    });
-                    window.addEventListener('scroll', () => {
-                        this.showScrollTop = window.pageYOffset > 500;
-                    });
-                }
+                get t() { return this.translations[this.lang]; }
             }
         }
     </script>
