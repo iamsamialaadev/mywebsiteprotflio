@@ -5,7 +5,7 @@
 .font-en { font-family: 'Space Grotesk', sans-serif; }
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
-body { overflow-x: hidden; opacity: 0; animation: fadeInPage 1s forwards; }
+body { overflow-x: hidden; opacity: 0; animation: fadeInPage 0.6s forwards; }
 
 @keyframes fadeInPage { to { opacity: 1; } }
 
@@ -15,8 +15,9 @@ section { scroll-margin-top: 100px; }
 .bg-gradient-brand {
     background: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
     background-size: 400% 400%;
-    animation: gradientBG 15s ease infinite;
 }
+
+.animate-gradient { animation: gradientBG 15s ease infinite; }
 
 @keyframes gradientBG {
     0%, 100% { background-position: 0% 50%; }
@@ -114,3 +115,5 @@ nav.scrolled {
     from { transform: translateY(0); }
     to { transform: translateY(-20px); }
 }
+
+.active-click:active { transform: scale(0.95); transition: transform 0.1s ease; }
