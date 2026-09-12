@@ -1,29 +1,49 @@
-/* Global Custom Styles */
-[x-cloak] { display: none !important; }
+/**
+ * Portfolio Stylesheet
+ * 1. Global & Base
+ * 2. Animations
+ * 3. Layout Components (Nav, Footer)
+ * 4. UI Elements (Cards, Buttons, Inputs)
+ * 5. Utilities & Effects
+ */
 
+/* --- 1. Global & Base --- */
+[x-cloak] { display: none !important; }
 .font-ar { font-family: 'Cairo', sans-serif; }
 .font-en { font-family: 'Space Grotesk', sans-serif; }
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
-body { overflow-x: hidden; opacity: 0; animation: fadeInPage 0.6s forwards; }
+body {
+    overflow-x: hidden;
+    opacity: 0;
+    animation: fadeInPage 0.6s forwards;
+}
 
 @keyframes fadeInPage { to { opacity: 1; } }
 
 section { scroll-margin-top: 100px; }
 @media (max-width: 768px) { section { scroll-margin-top: 80px; } }
 
-.bg-gradient-brand {
-    background: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
-    background-size: 400% 400%;
-}
-
-.animate-gradient { animation: gradientBG 15s ease infinite; }
-
+/* --- 2. Animations --- */
 @keyframes gradientBG {
     0%, 100% { background-position: 0% 50%; }
     50% { background-position: 100% 50%; }
 }
 
+@keyframes floatPremium {
+    0%, 100% { transform: translateY(0px) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(1deg); }
+}
+
+@keyframes loaderBounce {
+    from { transform: translateY(0); }
+    to { transform: translateY(-20px); }
+}
+
+.animate-gradient { animation: gradientBG 15s ease infinite; }
+.animate-float-premium { animation: floatPremium 6s ease-in-out infinite; }
+
+/* --- 3. Layout Components --- */
 #scroll-progress {
     position: fixed;
     top: 0;
@@ -33,32 +53,6 @@ section { scroll-margin-top: 100px; }
     z-index: 100;
     transition: width 0.1s ease-out;
 }
-
-.card-blur {
-    backdrop-filter: blur(16px);
-    border-radius: 2rem;
-    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-    background: rgba(255, 255, 255, 0.7);
-    border: 1px solid rgba(13, 27, 42, 0.08);
-}
-
-.dark .card-blur {
-    background: rgba(13, 27, 42, 0.6);
-    border: 1px solid rgba(255, 255, 255, 0.08);
-}
-
-.hover-lift:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 30px 60px -12px rgba(143, 0, 255, 0.25);
-    border-color: rgba(143, 0, 255, 0.3);
-}
-
-@keyframes floatPremium {
-    0%, 100% { transform: translateY(0px) rotate(0deg); }
-    50% { transform: translateY(-20px) rotate(1deg); }
-}
-
-.animate-float-premium { animation: floatPremium 6s ease-in-out infinite; }
 
 nav.scrolled {
     padding: 0.6rem 1.5rem !important;
@@ -82,7 +76,74 @@ nav.scrolled {
 
 .dark nav.scrolled { background: rgba(13, 27, 42, 0.8) !important; }
 
-/* Preloader Styles */
+/* --- 4. UI Elements --- */
+.card-blur {
+    backdrop-filter: blur(16px);
+    border-radius: 2rem;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    background: rgba(255, 255, 255, 0.7);
+    border: 1px solid rgba(13, 27, 42, 0.08);
+}
+
+.dark .card-blur {
+    background: rgba(13, 27, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.hover-lift:hover {
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 30px 60px -12px rgba(143, 0, 255, 0.25);
+    border-color: rgba(143, 0, 255, 0.3);
+}
+
+.active-click:active {
+    transform: scale(0.95);
+    transition: transform 0.1s ease;
+}
+
+/* Custom Nav Link Underline Effect */
+.nav-link-custom {
+    position: relative;
+    padding-bottom: 2px;
+    display: inline-block;
+}
+
+.nav-link-custom::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: -4px;
+    left: 0;
+    background-color: #8F00FF;
+    transition: width 0.3s ease, background-color 0.3s ease;
+}
+
+.nav-link-custom:hover::after,
+.nav-link-custom.active::after {
+    width: 100% !important;
+}
+
+/* --- 5. Utilities & Effects --- */
+.bg-gradient-brand {
+    background: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
+    background-size: 400% 400%;
+}
+
+.nav-link-custom.active {
+    color: #3EF8C2 !important;
+    opacity: 1 !important;
+}
+
+.nav-link-custom.active::after {
+    background-color: #3EF8C2 !important;
+}
+
+.dark .nav-link-custom:hover:not(.active)::after {
+    background-color: #8F00FF;
+}
+
+/* Loader Styles */
 #loader {
     position: fixed;
     inset: 0;
@@ -97,6 +158,7 @@ nav.scrolled {
 #loader.hidden {
     opacity: 0;
     visibility: hidden;
+    pointer-events: none;
 }
 
 .loader-dot {
@@ -110,10 +172,3 @@ nav.scrolled {
 
 .loader-dot:nth-child(2) { animation-delay: 0.2s; background: #3EF8C2; }
 .loader-dot:nth-child(3) { animation-delay: 0.4s; }
-
-@keyframes loaderBounce {
-    from { transform: translateY(0); }
-    to { transform: translateY(-20px); }
-}
-
-.active-click:active { transform: scale(0.95); transition: transform 0.1s ease; }

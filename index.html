@@ -15,14 +15,41 @@
     <meta name="theme-color" content="#0D1B2A">
     <link rel="canonical" href="https://iamsamialaa.com/">
 
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Sami Alaa Sami",
+      "url": "https://iamsamialaa.com/",
+      "image": "https://iamsamialaa.com/assets/img/0me.png",
+      "jobTitle": "Creative Strategist & App Developer",
+      "sameAs": [
+        "https://linkedin.com/in/iamsamialaa",
+        "https://behance.net/iamsamialaa",
+        "https://github.com/iamsamialaadev"
+      ],
+      "description": "Creative Strategist, Sales & Marketing Manager, and App Developer specializing in building integrated business systems."
+    }
+    </script>
+
     <title x-text="t.title">سامي علاء سامي | استراتيجي إبداعي</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+
+    <!-- Preload Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700;900&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Alpine.js & AOS -->
     <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -53,34 +80,35 @@
                 <template x-for="(val, key) in t.nav" :key="key">
                     <a :href="'#'+key"
                        x-show="key !== 'vimeo' && key !== 'github' || (key === 'vimeo' && vimeoVideos.length > 0) || (key === 'github' && githubRepos.length > 0)"
-                       class="font-bold transition text-sm uppercase tracking-wider hover:text-brand" :class="activeSection === key ? 'text-brand' : 'text-primary/70 dark:text-offwhite/70'" x-text="val"></a>
+                       class="font-bold transition text-sm uppercase tracking-wider hover:text-brand nav-link-custom"
+                       :class="activeSection === key ? 'text-accent active' : 'text-primary/70 dark:text-offwhite/70'" x-text="val"></a>
                 </template>
                 <div class="flex items-center bg-black/5 dark:bg-white/5 p-1 rounded-full border border-black/10 dark:border-white/10">
                     <button @click="toggleLang()" class="p-2 hover:bg-brand/10 rounded-full transition text-brand" aria-label="Toggle Language">
-                        <span x-show="langState === 'system'" x-cloak><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
+                        <span x-show="langState === 'system'" x-cloak aria-hidden="true"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
                         <span x-show="langState === 'ar'" x-cloak class="text-lg font-bold px-1 leading-none">ع</span>
                         <span x-show="langState === 'en'" x-cloak class="text-sm font-bold px-1 leading-none font-black">EN</span>
                     </button>
                     <div class="w-px h-4 bg-black/10 dark:bg-white/10 mx-1"></div>
                     <button @click="toggleTheme()" class="p-2 hover:bg-brand/10 rounded-full transition text-brand" aria-label="Toggle Theme">
-                        <svg x-show="theme === 'system'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                        <svg x-show="theme === 'light'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                        <svg x-show="theme === 'dark'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                        <svg x-show="theme === 'system'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                        <svg x-show="theme === 'light'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                        <svg x-show="theme === 'dark'" x-cloak class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                     </button>
                 </div>
             </div>
             <div class="flex items-center space-x-2 rtl:space-x-reverse lg:hidden">
                 <button @click="toggleLang()" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all" aria-label="Toggle Language">
-                    <span x-show="langState === 'system'" x-cloak><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
+                    <span x-show="langState === 'system'" x-cloak aria-hidden="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h18"></path></svg></span>
                     <span x-show="langState === 'ar'" x-cloak class="text-xl font-black">ع</span>
                     <span x-show="langState === 'en'" x-cloak class="text-sm font-black">EN</span>
                 </button>
                 <button @click="toggleTheme()" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all" aria-label="Toggle Theme">
-                    <svg x-show="theme === 'system'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
-                    <svg x-show="theme === 'light'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                    <svg x-show="theme === 'dark'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                    <svg x-show="theme === 'system'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                    <svg x-show="theme === 'light'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                    <svg x-show="theme === 'dark'" x-cloak class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
                 </button>
-                <button @click="mobileMenuOpen = true" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all" aria-label="Open Menu"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" stroke-linecap="round" d="M4 8h16M4 16h16"></path></svg></button>
+                <button @click="mobileMenuOpen = true" class="p-2.5 text-brand bg-brand/5 rounded-xl transition-all" aria-label="Open Menu" aria-expanded="false"><svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2.5" stroke-linecap="round" d="M4 8h16M4 16h16"></path></svg></button>
             </div>
         </div>
     </nav>
@@ -91,13 +119,13 @@
         <div class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white dark:bg-primary shadow-2xl p-8 flex flex-col border-l border-white/10 transition-transform duration-500 transform" :class="mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'">
             <div class="flex justify-between items-center mb-16">
                 <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-8 w-auto">
-                <button @click="mobileMenuOpen = false" class="p-3 bg-brand/10 text-brand rounded-2xl"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
+                <button @click="mobileMenuOpen = false" class="p-3 bg-brand/10 text-brand rounded-2xl" aria-label="Close Menu"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
             <nav class="flex flex-col space-y-6 text-start font-black text-3xl">
                 <template x-for="(val, key) in t.nav" :key="key">
                     <a :href="'#'+key"
                        x-show="key !== 'vimeo' && key !== 'github' || (key === 'vimeo' && vimeoVideos.length > 0) || (key === 'github' && githubRepos.length > 0)"
-                       @click="mobileMenuOpen = false" x-text="val" class="transition hover:text-brand" :class="activeSection === key ? 'text-brand' : 'text-primary dark:text-offwhite'"></a>
+                       @click="mobileMenuOpen = false" x-text="val" class="transition hover:text-brand" :class="activeSection === key ? 'text-accent' : 'text-primary dark:text-offwhite'"></a>
                 </template>
             </nav>
         </div>
@@ -119,15 +147,15 @@
                 <div class="flex flex-col sm:flex-row justify-center lg:justify-start gap-4 px-4 sm:px-0">
                     <a href="#contact" class="px-8 py-4 border-2 border-brand text-brand font-bold rounded-2xl hover:bg-brand hover:text-white hover:scale-105 active-click transition shadow-xl text-lg flex items-center justify-center space-x-3 rtl:space-x-reverse group/contact">
                         <span x-text="t.hero.cta_work"></span>
-                        <svg class="w-6 h-6 transform group-hover/contact:translate-x-1 group-hover/contact:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg class="w-6 h-6 transform group-hover/contact:translate-x-1 group-hover/contact:-translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                             <path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"></path>
                         </svg>
                     </a>
                     <a href="https://docs.google.com/document/d/1byuxETU4cznrbE15zgTyYf385SQ1DBFJjN_BZRudStY/edit?usp=sharing" target="_blank" rel="noopener noreferrer" class="px-8 py-4 border-2 border-brand text-brand font-bold rounded-2xl hover:bg-brand hover:text-white active-click transition text-lg flex items-center justify-center space-x-3 rtl:space-x-reverse group/cv">
                         <div class="relative w-6 h-6 flex items-center justify-center overflow-hidden">
                             <!-- Animated PDF Icon -->
-                            <svg class="w-full h-full transform group-hover/cv:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
-                            <svg class="absolute top-full w-full h-full transform group-hover/cv:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
+                            <svg class="w-full h-full transform group-hover/cv:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                            <svg class="absolute top-full w-full h-full transform group-hover/cv:-translate-y-full transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg>
                         </div>
                         <span x-text="t.hero.cta_cv"></span>
                     </a>
@@ -160,7 +188,7 @@
                         <div class="card-blur p-5 md:p-8 hover-lift text-start" data-aos="fade-up" :data-aos-delay="index * 200">
                             <h4 class="text-lg md:text-xl font-black mb-6 text-brand dark:text-accent border-b border-brand/10 pb-4 flex items-center justify-between">
                                 <span x-text="t.skills_cats[cat]"></span>
-                                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
                             </h4>
                             <div class="flex flex-wrap gap-2">
                                 <template x-for="s in skills" :key="s">
@@ -189,51 +217,35 @@
                 <!-- Behance CTA Content -->
                 <div x-show="section === 'behance'" class="max-w-6xl mx-auto space-y-10">
                     <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-                        <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" data-aos-delay="100">
-                            <img src="https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800&q=80" alt="Branding" @error="handleImageError" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? 'الهوية البصرية' : 'Visual Identity'"></span>
+                        <template x-for="(cat, ci) in [
+                            {ar:'الهوية البصرية', en:'Visual Identity', img:'https://images.unsplash.com/photo-1634942537034-2531766767d1?w=800&q=80'},
+                            {ar:'واجهات المستخدم', en:'UI/UX Design', img:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80'},
+                            {ar:'الحملات الإعلانية', en:'Ad Campaigns', img:'https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800&q=80'},
+                            {ar:'المطبوعات الورقية', en:'Print & Stationery', img:'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=800&q=80'},
+                            {ar:'إدارة الحسابات', en:'Social Media Mgmt', img:'https://images.unsplash.com/photo-1611162617263-4ec3060a058e?w=800&q=80'}
+                        ]" :key="ci">
+                            <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" :data-aos-delay="ci*100">
+                                <img :src="cat.img" alt="" :alt="lang === 'ar' ? cat.ar : cat.en" @error="handleImageError" loading="lazy" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
+                                <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                                    <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? cat.ar : cat.en"></span>
+                                </div>
                             </div>
-                        </div>
-                        <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" data-aos-delay="200">
-                            <img src="https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80" alt="UI/UX" @error="handleImageError" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? 'واجهات المستخدم' : 'UI/UX Design'"></span>
-                            </div>
-                        </div>
-                        <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" data-aos-delay="300">
-                            <img src="https://images.unsplash.com/photo-1611606063065-ee7946f0787a?w=800&q=80" alt="Advertising" @error="handleImageError" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? 'الحملات الإعلانية' : 'Ad Campaigns'"></span>
-                            </div>
-                        </div>
-                        <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" data-aos-delay="400">
-                            <img src="https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=800&q=80" alt="Print" @error="handleImageError" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? 'المطبوعات الورقية' : 'Print & Stationery'"></span>
-                            </div>
-                        </div>
-                        <div class="card-blur p-4 h-64 overflow-hidden relative group" data-aos="fade-up" data-aos-delay="500">
-                            <img src="https://images.unsplash.com/photo-1611162617263-4ec3060a058e?w=800&q=80" alt="Social Media" @error="handleImageError" class="w-full h-full object-cover rounded-xl opacity-80 group-hover:scale-110 transition duration-700">
-                            <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
-                                <span class="text-white font-black uppercase tracking-widest text-center px-2" x-text="lang === 'ar' ? 'إدارة الحسابات' : 'Social Media Mgmt'"></span>
-                            </div>
-                        </div>
+                        </template>
                     </div>
                     <div class="card-blur p-10 md:p-20 text-center hover-lift relative overflow-hidden group border-2 border-brand/20 min-h-[400px] flex items-center justify-center">
                         <div class="absolute inset-0 z-0">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" loading="lazy" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-primary/90"></div>
                         </div>
                         <div class="relative z-10 flex flex-col items-center">
                             <div class="w-24 h-24 md:w-32 md:h-32 bg-brand text-white rounded-[2.5rem] flex items-center justify-center mb-8 shadow-[0_0_40px_rgba(143,0,255,0.5)]">
-                                <svg class="w-12 h-12 md:w-16 md:h-16" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg>
+                                <svg class="w-12 h-12 md:w-16 md:h-16" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg>
                             </div>
                             <h4 class="text-3xl md:text-5xl font-black mb-6 text-white" x-text="lang === 'ar' ? 'استكشف عالمي الإبداعي' : 'Explore My Creative Universe'"></h4>
                             <p class="text-gray-300 mb-12 text-lg md:text-xl font-bold max-w-2xl mx-auto" x-text="lang === 'ar' ? 'انضم إليّ على منصة Behance لمشاهدة التفاصيل الكاملة لأحدث التصاميم والهويات البصرية.' : 'Join me on Behance to see full case studies of my latest designs and visual identities.'"></p>
                             <a href="https://www.behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="group/btn inline-flex items-center space-x-4 rtl:space-x-reverse px-12 py-6 bg-brand text-white rounded-[2rem] font-black text-xl hover:scale-105 transition-all shadow-[0_20px_50px_rgba(143,0,255,0.4)]">
                                 <span x-text="lang === 'ar' ? 'اذهب للمعرض الكامل' : 'Go to Full Gallery'"></span>
-                                <svg class="w-6 h-6 transform group-hover/btn:translate-x-2 rtl:group-hover/btn:-translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="3" stroke-linecap="round" d="M13 5l7 7-7 7M5 12h15"></path></svg>
+                                <svg class="w-6 h-6 transform group-hover/btn:translate-x-2 rtl:group-hover/btn:-translate-x-2 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" stroke-linecap="round" d="M13 5l7 7-7 7M5 12h15"></path></svg>
                             </a>
                         </div>
                     </div>
@@ -244,7 +256,7 @@
                     <template x-for="(video, i) in vimeoVideos.slice(0, 3)" :key="i">
                         <div class="group relative rounded-[2rem] overflow-hidden card-blur shadow-2xl" data-aos="fade-up" :data-aos-delay="i*100">
                             <div class="aspect-video w-full bg-black">
-                                <iframe :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen></iframe>
+                                <iframe :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen loading="lazy"></iframe>
                             </div>
                             <div class="p-6 text-start"><h4 class="text-lg md:text-xl font-black text-primary dark:text-white line-clamp-1" x-text="video.name"></h4></div>
                         </div>
@@ -252,7 +264,7 @@
                     <div x-show="vimeoVideos.length > 0" class="col-span-full text-center mt-12">
                         <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 rtl:space-x-reverse px-8 py-4 bg-white/5 hover:bg-brand text-primary dark:text-white hover:text-white rounded-2xl font-black transition-all border border-black/5 dark:border-white/10 shadow-xl group">
                             <span x-text="t.vimeo_more"></span>
-                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </div>
                 </div>
@@ -262,7 +274,7 @@
                     <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
                         <template x-for="(repo, i) in githubRepos.length > 0 ? githubRepos.slice(0, 3) : t.github_featured" :key="i">
                             <a :href="repo.link" target="_blank" rel="noopener noreferrer" class="group p-6 md:p-8 card-blur hover-lift flex flex-col h-full relative overflow-hidden border border-brand/5">
-                                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-brand"><svg class="w-12 h-12 md:w-20 md:h-20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
+                                <div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity text-brand" aria-hidden="true"><svg class="w-12 h-12 md:w-20 md:h-20" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></div>
                                 <span class="px-3 py-1 bg-brand/10 text-brand rounded-full text-[10px] font-black uppercase tracking-widest mb-4 w-fit" x-text="repo.lang"></span>
                                 <h4 class="text-xl font-black mb-3 text-primary dark:text-white group-hover:text-brand transition" x-text="repo.name"></h4>
                                 <p class="text-sm text-gray-500 dark:text-gray-400 line-clamp-3 flex-grow" x-text="repo.desc"></p>
@@ -272,7 +284,7 @@
                     <div x-show="githubRepos.length > 0" class="col-span-full text-center mt-12">
                         <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-3 rtl:space-x-reverse px-8 py-4 bg-white/5 hover:bg-brand text-primary dark:text-white hover:text-white rounded-2xl font-black transition-all border border-black/5 dark:border-white/10 shadow-xl group">
                             <span x-text="t.github_more"></span>
-                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
+                            <svg class="w-5 h-5 group-hover:translate-x-1 rtl:group-hover:-translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3"></path></svg>
                         </a>
                     </div>
                 </div>
@@ -313,11 +325,11 @@
                             <div><h4 class="text-2xl font-black mb-4 text-brand dark:text-accent" x-text="t.contact.direct_title"></h4><p class="text-gray-500 dark:text-gray-400 font-bold" x-text="t.contact.direct_desc"></p></div>
                             <div class="space-y-6">
                                 <a href="mailto:iamsamialaa@gmail.com" class="flex items-center space-x-4 rtl:space-x-reverse group p-4 rounded-2xl bg-white dark:bg-white/5 shadow-lg hover:bg-brand hover:text-white transition duration-300">
-                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
+                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white" aria-hidden="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg></div>
                                     <div class="flex-1 truncate text-sm font-bold">iamsamialaa@gmail.com</div>
                                 </a>
                                 <a href="tel:01019598330" class="flex items-center space-x-4 rtl:space-x-reverse group p-4 rounded-2xl bg-white dark:bg-white/5 shadow-lg hover:bg-brand hover:text-white transition duration-300">
-                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
+                                    <div class="w-12 h-12 rounded-xl bg-brand/10 flex items-center justify-center text-brand group-hover:text-white" aria-hidden="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg></div>
                                     <div class="flex-1 text-sm font-bold">01019598330</div>
                                 </a>
                             </div>
@@ -343,7 +355,7 @@
                                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
                                     <button type="submit" class="w-full bg-gradient-brand text-white font-black py-5 rounded-2xl shadow-xl hover:opacity-90 transition text-lg flex items-center justify-center space-x-3 rtl:space-x-reverse">
                                         <span x-text="t.contact.form_submit"></span>
-                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+                                        <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
                                     </button>
                                     <button type="button" @click="submitViaEmail()" class="w-full bg-black/5 dark:bg-white/5 text-primary dark:text-white font-bold py-5 rounded-2xl hover:bg-brand hover:text-white transition text-lg border-2 border-brand/20">
                                         <span x-text="lang === 'ar' ? 'إرسال عبر البريد' : 'Send via Email'"></span>
@@ -381,10 +393,10 @@
                 <div class="col-span-2 md:col-span-1 flex flex-col items-center md:items-start">
                     <h4 class="font-black text-lg mb-6 text-brand" x-text="t.footer.social_title"></h4>
                     <div class="flex flex-wrap justify-center md:justify-start gap-4">
-                        <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
-                        <a href="https://behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg></a>
-                        <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/></svg></a>
-                        <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
+                        <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="LinkedIn"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg></a>
+                        <a href="https://behance.net/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="Behance"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 7.644c-1.157 0-2.095.892-2.095 1.99s.938 1.991 2.095 1.991c1.156 0 2.094-.893 2.094-1.991s-.938-1.99-2.094-1.99zm-4.72 3.275c-.567 0-1.032.42-1.127.96h2.254c-.095-.54-.56-.96-1.127-.96zm1.18 2.76H15.1c.145.748.81 1.3 1.62 1.3.627 0 1.144-.316 1.43-.772h2.22c-.52 1.488-2.05 2.572-3.83 2.572-2.43 0-4.38-1.852-4.38-4.2 0-2.316 1.95-4.228 4.38-4.228 2.4 0 4.34 1.88 4.34 4.228 0 .428-.08 1.112-.132 1.112zM0 5.41h4.945c3.275 0 4.6 1.688 4.6 3.42 0 1.548-1.032 2.68-2.228 3.12 1.656.408 2.628 1.8 2.628 3.516 0 2.4-1.952 3.732-5 3.732H0V5.41zm4.444 5.34c1.14 0 1.704-.576 1.704-1.428 0-.852-.564-1.392-1.704-1.392H2.604V10.75h1.84zm.492 5.568c1.32 0 1.92-.66 1.92-1.632 0-1.02-.6-1.668-1.92-1.668H2.604v3.3h2.332z"/></svg></a>
+                        <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="Vimeo"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/></svg></a>
+                        <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="GitHub"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
                     </div>
                 </div>
             </div>
@@ -401,168 +413,17 @@
 
     <!-- Floating UI -->
     <div class="fixed bottom-6 right-6 md:bottom-10 md:right-10 flex flex-col space-y-4 z-[90]">
-        <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-16 md:h-16 bg-[#0077B5] text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition active-click border-4 border-white dark:border-primary">
-            <svg class="w-6 h-6 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
+        <a href="https://linkedin.com/in/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-16 md:h-16 bg-[#0077B5] text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition active-click border-4 border-white dark:border-primary" aria-label="LinkedIn">
+            <svg class="w-6 h-6 md:w-8 md:h-8" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/></svg>
         </a>
-        <a href="https://wa.me/201019598330" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-16 md:h-16 bg-[#25D366] text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition active-click group border-4 border-white dark:border-primary">
-            <svg class="w-7 h-7 md:w-9 md:h-9" fill="currentColor" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        <a href="https://wa.me/201019598330" target="_blank" rel="noopener noreferrer" class="w-12 h-12 md:w-16 md:h-16 bg-[#25D366] text-white rounded-2xl shadow-2xl flex items-center justify-center hover:scale-110 transition active-click group border-4 border-white dark:border-primary" aria-label="WhatsApp">
+            <svg class="w-7 h-7 md:w-9 md:h-9" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L0 24l6.335-1.662c1.72.94 3.659 1.437 5.634 1.437h.005c6.558 0 11.895-5.338 11.898-11.896a11.821 11.821 0 00-3.48-8.413Z"/></svg>
         </a>
-        <button @click="window.scrollTo({top:0, behavior:'smooth'})" x-show="showScrollTop" x-transition class="w-12 h-12 md:w-16 md:h-16 bg-brand text-white rounded-2xl shadow-2xl flex items-center justify-center font-black text-2xl hover:scale-110 transition active:scale-95 border-4 border-white dark:border-primary">↑</button>
+        <button @click="window.scrollTo({top:0, behavior:'smooth'})" x-show="showScrollTop" x-transition class="w-12 h-12 md:w-16 md:h-16 bg-brand text-white rounded-2xl shadow-2xl flex items-center justify-center font-black text-2xl hover:scale-110 transition active:scale-95 border-4 border-white dark:border-primary" aria-label="Scroll to top">↑</button>
     </div>
 
-    <script>
-        function portfolio() {
-            return {
-                theme: localStorage.getItem('theme') || 'system',
-                langState: localStorage.getItem('lang') || 'system',
-                lang: 'ar', dir: 'rtl', mobileMenuOpen: false, showScrollTop: false, formStatus: 'idle', activeSection: 'hero',
-                loadingVimeo: true, loadingGitHub: true, vimeoVideos: [], githubRepos: [],
-                handleImageError(e) { e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800'; e.target.classList.add('opacity-40'); },
-                formData: { name: '', email: '', message: '', services: [] },
-                get isDark() { return this.theme==='dark' || (this.theme==='system' && window.matchMedia('(prefers-color-scheme: dark)').matches); },
-                toggleTheme() { const th=['system','light','dark']; this.theme=th[(th.indexOf(this.theme)+1)%3]; localStorage.setItem('theme',this.theme); this.applyTheme(); },
-                applyTheme() { document.documentElement.classList.toggle('dark', this.isDark); },
-                toggleLang() { const langs=['system','ar','en']; this.langState=langs[(langs.indexOf(this.langState)+1)%3]; localStorage.setItem('lang', this.langState); this.applyLang(); },
-                applyLang() {
-                    if (this.langState === 'system') { this.lang = navigator.language.startsWith('ar') ? 'ar' : 'en'; } else { this.lang = this.langState; }
-                    this.dir = (this.lang === 'ar') ? 'rtl' : 'ltr'; document.title = this.t.title;
-                },
-                submitForm() {
-                    const servicesText = this.formData.services.length > 0
-                        ? `\n${this.lang === 'ar' ? 'الخدمات المهتم بها: ' : 'Interested Services: '}${this.formData.services.join(', ')}`
-                        : '';
-                    const text = `${this.lang === 'ar' ? 'مرحباً سامي، أنا ' : 'Hi Sami, I am '}${this.formData.name}\n${this.lang === 'ar' ? 'إيميلي: ' : 'Email: '}${this.formData.email}${servicesText}\n${this.lang === 'ar' ? 'رسالتي: ' : 'Message: '}${this.formData.message}`;
-                    window.open(`https://wa.me/201019598330?text=${encodeURIComponent(text)}`, '_blank');
-                    this.formStatus = 'success'; this.formData = { name: '', email: '', message: '', services: [] };
-                    setTimeout(() => this.formStatus = 'idle', 5000);
-                },
-                submitViaEmail() {
-                    const servicesText = this.formData.services.length > 0 ? ` Interested Services: ${this.formData.services.join(', ')}` : '';
-                    const body = `Name: ${this.formData.name}\nEmail: ${this.formData.email}\n${servicesText}\n\nMessage:\n${this.formData.message}`;
-                    window.open(`mailto:iamsamialaa@gmail.com?subject=Project Inquiry - ${this.formData.name}&body=${encodeURIComponent(body)}`, '_blank');
-                    this.formStatus = 'success'; this.formData = { name: '', email: '', message: '', services: [] };
-                    setTimeout(() => this.formStatus = 'idle', 5000);
-                },
-                async fetchVimeo() {
-                    try {
-                        const response = await fetch(`https://api.rss2json.com/v1/api.json?rss_url=${encodeURIComponent('https://vimeo.com/iamsamialaa/videos/rss')}&t=${Date.now()}`);
-                        const data = await response.json();
-                        if (data && data.status === 'ok') { this.vimeoVideos = data.items.map(item => ({ name: item.title, id: item.link.split('/').pop() })); }
-                    } catch (e) { console.error("Vimeo failed", e); } finally { this.loadingVimeo = false; }
-                },
-                async fetchGitHub() {
-                    try {
-                        const response = await fetch('https://api.github.com/users/iamsamialaadev/repos?sort=updated&per_page=6');
-                        const data = await response.json();
-                        if (Array.isArray(data)) { this.githubRepos = data.map(repo => ({ name: repo.name, link: repo.html_url, desc: repo.description || '', lang: repo.language || 'Code' })); }
-                    } catch (e) { console.error("GitHub failed", e); } finally { this.loadingGitHub = false; }
-                },
-                init() {
-                    window.addEventListener('load', () => {
-                        const loader = document.getElementById('loader');
-                        if (loader) loader.classList.add('hidden');
-                    });
-                    this.applyTheme(); this.applyLang();
-                    Promise.all([this.fetchVimeo(), this.fetchGitHub()]).then(() => { this.$nextTick(() => AOS.refresh()); });
-                    this.$watch('mobileMenuOpen', value => document.body.style.overflow = value ? 'hidden' : '');
-                    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { if (this.theme === 'system') this.applyTheme(); });
-                    const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if (entry.isIntersecting) this.activeSection = entry.target.id; }); }, { threshold: 0.2, rootMargin: "-20% 0px -20% 0px" });
-                    document.querySelectorAll('section[id]').forEach(section => observer.observe(section));
-                    AOS.init({ duration: 700, once: true, offset: 50, easing: 'ease-out-cubic' });
-                    window.addEventListener('scroll', () => {
-                        const y = window.scrollY; this.showScrollTop = y > 500;
-                        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-                        document.getElementById("scroll-progress").style.width = (y / height) * 100 + "%";
-                        const nav = document.getElementById('main-nav');
-                        if (nav) { if (y > 50) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
-                    }, { passive: true });
-                },
-                translations: {
-                    ar: {
-                        lang_title: 'اللغة', theme_title: 'المظهر',
-                        title: 'سامي علاء سامي | استراتيجي إبداعي وخبير مبيعات',
-                        nav: { about:'عني', skills:'المهارات', portfolio:'الأعمال الريادية', github:'المشاريع البرمجية', behance:'معرض التصاميم', vimeo:'الإنتاج المرئي', experience:'المسار المهني', education:'التعليم', contact:'تواصل معي' },
-                        hero: { greeting:'مرحباً بك، أنا', name:'سامي علاء سامي', status:'متاح للتعاون الإبداعي', role:'رائد أعمال تقني | استراتيجي إبداعي | مطور تطبيقات', cta_work:'تواصل معي', cta_cv:'تحميل السيرة الذاتية', cta_contact:'لنبدأ العمل' },
-                        about: { summary: "لا أكتفي بالتصميم؛ أنا أبني كيانات تجارية متكاملة. بفضل خبرتي مع أكثر من 50 عميلاً دولياً، أعمل في نقطة التقاء الاستراتيجية، الابتكار الإبداعي، وتكنولوجيا الحلول الرقمية." },
-                        skills_cats: { strategy:"الإدارة والاستراتيجية", creative:"التصميم والهوية البصرية", leadership:"القيادة وتطوير الأعمال", tech:"البناء البرمجي (Tech Stack)" },
-                        skills_list: {
-                            strategy: ["المبيعات والتسويق", "استراتيجية العلامة التجارية", "اختراق النمو (Growth Hacking)", "تحليل السوق"],
-                            creative: ["الهوية البصرية", "UI/UX Architecture", "الحملات الإعلانية", "المطبوعات الورقية", "إدارة حسابات التواصل"],
-                            tech: ["Flutter / Dart", "Firebase", "Tailwind CSS", "Alpine.js", "Git & GitHub"],
-                            leadership: ["بناء الفرق", "إدارة العمليات (HR)", "إطلاق المنتجات", "الابتكار في الأعمال"]
-                        },
-                        experience: [
-                            { featured: true, date: "يناير 2025 - الآن", title: "Founder & CEO", company: "Cashly", desc: "قيادة الرؤية المستقبلية لمنصة كاشلي، أول منظومة مالية ذكية مدعومة بالذكاء الاصطناعي لإعادة صياغة التعاملات المالية." },
-                            { date: "أكتوبر 2024 - الآن", title: "Sales & Marketing Manager", company: "Petra Concrete", desc: "توجيه دفة التسويق والمبيعات في 3 أسواق إقليمية وبناء استراتيجيات التوسع." },
-                            { date: "يونيو 2024 - سبتمبر 2024", title: "HR Operations Supervisor", company: "Petra Concrete", desc: "هيكلة العمليات الإدارية وتحسين بيئة العمل لرفع كفاءة الأداء المؤسسي." },
-                            { date: "فبراير 2024 - مايو 2024", title: "Marketing Specialist", company: "Petra Concrete", desc: "تنفيذ حملات تسويقية مستهدفة لتعزيز الوعي بالعلامة التجارية في قطاع الخرسانة." },
-                            { date: "يناير 2024 - فبراير 2024", title: "Creative Brand Director", company: "Reaya Labs", desc: "بناء الهوية البصرية المتكاملة للمختبرات الطبية بما يضمن التميز والموثوقية." },
-                            { date: "أغسطس 2021 - الآن", title: "Freelance Brand Consultant", company: "Independent", desc: "استشارات وبناء هويات تجارية لأكثر من 50 عميل في مختلف الصناعات." },
-                            { date: "2023 - 2024", title: "Brand Director", company: "Al-Shifa Center", desc: "إدارة الحضور الرقمي والمكانة الذهنية للعلامة الطبية بأسلوب ابتكاري." }
-                        ],
-                        portfolio: { view: "استعرض المشروع" },
-                        vimeo_more: "المزيد من الإنتاج المرئي",
-                        github_more: "تصفح مستودعات الأكواد",
-                        github_featured: [
-                            { name: "Cashly Global", link: "https://cashlyglobal.vercel.app/", desc: "منظومة مالية ذكية مبنية باستخدام Flutter و Firebase.", lang: "Flutter" },
-                            { name: "Brand Strategy Tool", link: "https://www.behance.net/iamsamialaa", desc: "أداة تحليلية لبناء استراتيجيات العلامات التجارية (قريباً).", lang: "Dart" },
-                            { name: "Portfolio OS", link: "https://www.behance.net/iamsamialaa", desc: "نظام إدارة المحتوى الخاص بالمواقع الشخصية الاحترافية (قريباً).", lang: "Javascript" }
-                        ],
-                        portfolio_items: [
-                            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }
-                        ],
-                        edu_section: { items: [
-                            { date:"2020 - 2024", title:"بكالوريوس العلوم (Mariculture)", school:"جامعة العريش" },
-                            { date:"2024 - 2025", title:"دبلومة الفريلانس الاحترافي", school:"وزارة الاتصالات - ITIDA" },
-                            { date:"أغسطس 2023", title:"تدريب مكثف - Flutter Track", school:"معهد تكنولوجيا المعلومات (ITI)" }
-                        ] },
-                        contact: { title: "تواصل معي مباشرة", form_name: "الاسم الكريم", form_email: "البريد الإلكتروني", form_msg: "كيف يمكنني مساعدتك؟", form_submit: "إرسال عبر واتساب", success_msg: "تم استلام رسالتك! سيتم توجيهك الآن لمتابعة النقاش عبر واتساب.", form_services_title: "ما هي الخدمة التي تهتم بها؟", services: ["استراتيجية علامة تجارية", "تصميم الهوية البصرية", "تطوير تطبيقات UI/UX", "مطبوعات وهوية ورقية", "إدارة حسابات تواصل"], direct_title: "قنوات التواصل", direct_desc: "أنا متاح دائماً للنقاش حول المشاريع الطموحة.", email_label: "راسلني إلكترونياً", phone_label: "اتصال مباشر", location_label: "المقر الرئيسي", location_val: "جمهورية مصر العربية" },
-                        footer: { tagline: "نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية.", links_title: "روابط سريعة", contact_title: "تواصل", social_title: "تابعني برمجياً وفنياً", rights: "© جميع الحقوق محفوظة" }
-                    },
-                    en: {
-                        title: 'Sami Alaa Sami | Creative Strategist & Marketing Expert',
-                        nav: { about:'About', skills:'Expertise', portfolio:'Ventures', github:'Dev Projects', behance:'Design Lab', vimeo:'Vimeo', experience:'Experience', education:'Education', contact:'Contact' },
-                        hero: { greeting:"Welcome, I'm", name:'Sami Alaa Sami', status:'Open for Collaboration', role:'Tech Entrepreneur | Creative Strategist | App Developer', cta_work:'Contact Me', cta_cv:'Download CV', cta_contact:'Let\'s Connect' },
-                        about: { summary: "I don't just design; I architect business ecosystems. With a track record of 50+ successful client projects, I work at the intersection of marketing strategy, creative innovation, and digital technology." },
-                        skills_cats: { strategy:"Management & Strategy", creative:"Design & Visual Identity", leadership:"Leadership & Business Dev", tech:"Software Construction" },
-                        skills_list: {
-                            strategy: ["Sales & Marketing", "Brand Strategy", "Growth Hacking", "Market Analysis"],
-                            creative: ["Visual Identity", "UI/UX Architecture", "Ad Campaigns", "Print & Stationery", "Social Media Management"],
-                            tech: ["Flutter / Dart", "Firebase", "Tailwind CSS", "Alpine.js", "Git & GitHub"],
-                            leadership: ["Team Building", "HR Operations", "Product Launch", "Business Innovation"]
-                        },
-                        experience: [
-                            { featured: true, date: "Jan 2025 - Present", title: "Founder & CEO", company: "Cashly", desc: "Leading the vision for Cashly, an AI-powered financial ecosystem designed to revolutionize modern banking." },
-                            { date: "Oct 2024 - Present", title: "Sales & Marketing Manager", company: "Petra Concrete", desc: "Orchestrating regional marketing efforts across 3 countries." },
-                            { date: "June 2024 - Sept 2024", title: "HR Operations Supervisor", company: "Petra Concrete", desc: "Structuring administrative workflows and optimizing workplace environments." },
-                            { date: "Feb 2024 - May 2024", title: "Marketing Specialist", company: "Petra Concrete", desc: "Executing data-driven marketing campaigns." },
-                            { date: "Jan 2024 - Feb 2024", title: "Creative Brand Director", company: "Reaya Labs", desc: "Full branding architecture for medical institutions." },
-                            { date: "2021 - Present", title: "Brand Consultant", company: "Independent", desc: "Designing comprehensive brand identities for 50+ clients." },
-                            { date: "2023 - 2024", title: "Brand Director", company: "Al-Shifa Center", desc: "Managing digital presence and brand positioning." }
-                        ],
-                        portfolio: { view: "View Project" },
-                        vimeo_more: "Watch More Videos",
-                        github_more: "View Code Repos",
-                        github_featured: [
-                            { name: "Cashly Global", link: "https://cashlyglobal.vercel.app/", desc: "Smart financial ecosystem built with Flutter and Firebase.", lang: "Flutter" },
-                            { name: "Brand Strategy Tool", link: "https://www.behance.net/iamsamialaa", desc: "Analytical tool for building brand strategies (Coming Soon).", lang: "Dart" },
-                            { name: "Portfolio OS", link: "https://www.behance.net/iamsamialaa", desc: "CMS for professional personal websites (Coming Soon).", lang: "Javascript" }
-                        ],
-                        portfolio_items: [
-                            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }
-                        ],
-                        edu_section: { items: [
-                            { date:"2020 - 2024", title:"B.Sc. in Mariculture", school:"Arish University" },
-                            { date:"2024 - 2025", title:"Professional Freelancing Diploma", school:"ITIDA - Ministry of Communications" },
-                            { date:"Aug 2023", title:"Intensive Flutter Training", school:"Information Technology Institute (ITI)" }
-                        ] },
-                        contact: { title: "Direct Contact", form_name: "Full Name", form_email: "Email Address", form_msg: "How can I help you?", form_submit: "Send via WhatsApp", success_msg: "Thank you! Redirecting you to WhatsApp.", form_services_title: "What service are you interested in?", services: ["Brand Strategy", "Visual Identity Design", "UI/UX App Development", "Print & Stationery", "Social Media Management"], direct_title: "Channels", direct_desc: "Always open to discussing ambitious projects.", email_label: "Send an Email", phone_label: "Direct Call", location_label: "Base", location_val: "Egypt" },
-                        footer: { tagline: "Building business systems, not just visuals.", links_title: "Navigation", contact_title: "Reach Out", social_title: "Follow My Work", rights: "© All rights reserved" }
-                    }
-                },
-                get t() { return this.translations[this.lang]; }
-            }
-        }
-    </script>
+    <!-- Scripts -->
+    <script src="translations.js"></script>
+    <script src="script.js"></script>
 </body>
 </html>
