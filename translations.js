@@ -4,7 +4,12 @@ window.translations = {
         title: 'سامي علاء سامي | استراتيجي إبداعي وخبير مبيعات',
         nav: { about:'عني', skills:'المهارات', portfolio:'الأعمال الريادية', github:'المشاريع البرمجية', behance:'معرض التصاميم', vimeo:'الإنتاج المرئي', experience:'المسار المهني', education:'التعليم', contact:'تواصل معي' },
         hero: { greeting:'مرحباً بك، أنا', name:'سامي علاء سامي', status:'متاح للتعاون الإبداعي', role:'رائد أعمال تقني | استراتيجي إبداعي | مطور تطبيقات', cta_work:'تواصل معي', cta_cv:'تحميل السيرة الذاتية', cta_contact:'لنبدأ العمل' },
-        about: { summary: "لا أكتفي بالتصميم؛ أنا أبني كيانات تجارية متكاملة. بفضل خبرتي مع أكثر من 50 عميلاً دولياً، أعمل في نقطة التقاء الاستراتيجية، الابتكار الإبداعي، وتكنولوجيا الحلول الرقمية." },
+        about: {
+            title: "لا أكتفي بالتصميم؛ أنا أبني كيانات تجارية متكاملة.",
+            summary: "بفضل خبرتي مع أكثر من 50 عميلاً دولياً، أعمل في نقطة التقاء الاستراتيجية، الابتكار الإبداعي، وتكنولوجيا الحلول الرقمية.",
+            pillars: ["استراتيجية التسويق", "الابتكار الإبداعي", "تكنولوجيا الحلول"],
+            stats: "مشروع ناجح"
+        },
         skills_cats: { strategy:"الإدارة والاستراتيجية", creative:"التصميم والهوية البصرية", leadership:"القيادة وتطوير الأعمال", tech:"البناء البرمجي (Tech Stack)" },
         skills_list: {
             strategy: ["المبيعات والتسويق", "استراتيجية العلامة التجارية", "اختراق النمو (Growth Hacking)", "تحليل السوق"],
@@ -44,7 +49,12 @@ window.translations = {
         title: 'Sami Alaa Sami | Creative Strategist & Marketing Expert',
         nav: { about:'About', skills:'Expertise', portfolio:'Ventures', github:'Dev Projects', behance:'Design Lab', vimeo:'Vimeo', experience:'Experience', education:'Education', contact:'Contact' },
         hero: { greeting:"Welcome, I'm", name:'Sami Alaa Sami', status:'Open for Collaboration', role:'Tech Entrepreneur | Creative Strategist | App Developer', cta_work:'Contact Me', cta_cv:'Download CV', cta_contact:'Let\'s Connect' },
-        about: { summary: "I don't just design; I architect business ecosystems. With a track record of 50+ successful client projects, I work at the intersection of marketing strategy, creative innovation, and digital technology." },
+        about: {
+            title: "I don't just design; I architect business ecosystems.",
+            summary: "With a track record of 50+ successful client projects, I work at the intersection of marketing strategy, creative innovation, and digital technology.",
+            pillars: ["Marketing Strategy", "Creative Innovation", "Digital Technology"],
+            stats: "Successful Projects"
+        },
         skills_cats: { strategy:"Management & Strategy", creative:"Design & Visual Identity", leadership:"Leadership & Business Dev", tech:"Software Construction" },
         skills_list: {
             strategy: ["Sales & Marketing", "Brand Strategy", "Growth Hacking", "Market Analysis"],
