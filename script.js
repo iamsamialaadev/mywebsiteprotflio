@@ -68,14 +68,101 @@ const LangService = {
     }
 };
 
+const LinkPreviewService = {
+    extractUrls(text) {
+        const urlRegex = /(https?:\/\/[^\s]+)/g;
+        return text.match(urlRegex) || [];
+    },
+
+    extractDomain(url) {
+        try {
+            const hostname = new URL(url).hostname;
+            return hostname.replace('www.', '');
+        } catch (e) {
+            return url;
+        }
+    },
+
+    detectLinkType(url) {
+        const domain = this.extractDomain(url).toLowerCase();
+        
+        if (domain.includes('linkedin.com')) return 'linkedin';
+        if (domain.includes('github.com')) return 'github';
+        if (domain.includes('behance.net')) return 'behance';
+        if (domain.includes('vimeo.com')) return 'vimeo';
+        if (domain.includes('twitter.com') || domain.includes('x.com')) return 'twitter';
+        if (domain.includes('facebook.com')) return 'facebook';
+        if (domain.includes('instagram.com')) return 'instagram';
+        
+        return 'website';
+    },
+
+    generatePreviewData(url) {
+        const domain = this.extractDomain(url);
+        const linkType = this.detectLinkType(url);
+        
+        return {
+            url: url,
+            domain: domain,
+            type: linkType,
+            // Use platform-specific defaults
+            title: this.getDefaultTitle(linkType, domain),
+            description: this.getDefaultDescription(linkType),
+            icon: this.getPlatformIcon(linkType)
+        };
+    },
+
+    getDefaultTitle(type, domain) {
+        const titles = {
+            linkedin: 'LinkedIn Profile',
+            github: 'GitHub Repository',
+            behance: 'Behance Project',
+            vimeo: 'Vimeo Video',
+            twitter: 'Twitter Post',
+            facebook: 'Facebook Page',
+            instagram: 'Instagram Profile',
+            website: domain
+        };
+        return titles[type] || domain;
+    },
+
+    getDefaultDescription(type) {
+        const descriptions = {
+            linkedin: 'Professional profile on LinkedIn',
+            github: 'Code repository on GitHub',
+            behance: 'Creative project on Behance',
+            vimeo: 'Video content on Vimeo',
+            twitter: 'Post on Twitter',
+            facebook: 'Page on Facebook',
+            instagram: 'Profile on Instagram',
+            website: 'External website link'
+        };
+        return descriptions[type] || 'External link';
+    },
+
+    getPlatformIcon(type) {
+        const icons = {
+            linkedin: '🔗',
+            github: '💻',
+            behance: '🎨',
+            vimeo: '🎬',
+            twitter: '🐦',
+            facebook: '📘',
+            instagram: '📷',
+            website: '🌐'
+        };
+        return icons[type] || '🔗';
+    }
+};
+
 // --- 3. UI Controller (Alpine.js Orchestrator) ---
 function portfolio() {
     return {
         // State
         theme: ThemeService.current,
         langState: LangService.current,
-        lang: 'ar',
-        dir: 'rtl',
+        lang: LangService.resolve(LangService.current),
+        dir: LangService.resolve(LangService.current) === 'ar' ? 'rtl' : 'ltr',
         mobileMenuOpen: false,
         showScrollTop: false,
         formStatus: 'idle',
@@ -86,6 +173,8 @@ function portfolio() {
         githubRepos: [],
         formData: { name: '', email: '', message: '', services: [] },
         ticking: false, // Performance: scroll throttle
+        linkPreviews: [], // Store link previews
+        isProcessingLinks: false, // Track link processing status
 
         // Computed
         get isDark() { return ThemeService.isDark(this.theme); },
@@ -124,6 +213,7 @@ function portfolio() {
 
         async submitForm() {
             if (!this.formData.name || !this.formData.email || !this.formData.message) return;
+            if (!this.validateEmail(this.formData.email)) return;
             const text = this.constructMessage('whatsapp');
             window.open(`https://wa.me/201019598330?text=${encodeURIComponent(text)}`, '_blank');
             this.finalizeForm();
@@ -131,9 +221,35 @@ function portfolio() {
 
         submitViaEmail() {
             if (!this.formData.name || !this.formData.email || !this.formData.message) return;
+            if (!this.validateEmail(this.formData.email)) return;
             const body = this.constructMessage('email');
             window.open(`mailto:iamsamialaa@gmail.com?subject=Project Inquiry - ${this.formData.name}&body=${encodeURIComponent(body)}`, '_blank');
             this.finalizeForm();
+        },
+
+        validateEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        },
+
+        // Link Preview Logic
+        processLinks() {
+            const urls = LinkPreviewService.extractUrls(this.formData.message);
+            this.linkPreviews = urls.map(url => LinkPreviewService.generatePreviewData(url));
+        },
+
+        getPlatformColor(type) {
+            const colors = {
+                linkedin: 'bg-[#0077B5]',
+                github: 'bg-[#181717]',
+                behance: 'bg-[#1769FF]',
+                vimeo: 'bg-[#1AB7EA]',
+                twitter: 'bg-[#1DA1F2]',
+                facebook: 'bg-[#1877F2]',
+                instagram: 'bg-[#E4405F]',
+                website: 'bg-brand'
+            };
+            return colors[type] || 'bg-brand';
         },
 
         constructMessage(type) {
@@ -184,14 +300,21 @@ function portfolio() {
                 return;
             }
 
-            // Live Precise Detection
+            // Live Precise Detection with better center alignment
             let current = 'hero';
+            let maxVisibility = 0;
+
             for (const id of sections) {
                 const el = document.getElementById(id);
                 if (el) {
                     const rect = el.getBoundingClientRect();
-                    if (rect.top <= APP_CONFIG.ACTIVATION_OFFSET) {
+                    const viewportHeight = window.innerHeight;
+                    const visibleHeight = Math.min(rect.bottom, viewportHeight) - Math.max(rect.top, 0);
+                    const visibilityRatio = visibleHeight / rect.height;
+
+                    if (rect.top <= APP_CONFIG.ACTIVATION_OFFSET && visibilityRatio > maxVisibility) {
                         current = id;
+                        maxVisibility = visibilityRatio;
                     }
                 }
             }
@@ -232,6 +355,7 @@ function portfolio() {
             });
 
             this.$watch('mobileMenuOpen', value => document.body.style.overflow = value ? 'hidden' : '');
+            this.$watch('formData.message', () => this.processLinks());
 
             AOS.init({ duration: 700, once: true, offset: 50, easing: 'ease-out-cubic' });
         }
