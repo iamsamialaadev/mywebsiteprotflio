@@ -1,10 +1,3 @@
-/**
- * Clean Architecture Portfolio Implementation - Final Logic Polish
- * 1. APP_CONFIG (Single Source of Truth)
- * 2. Layout Stability (AOS Sync)
- * 3. Scroll Optimization (requestAnimationFrame)
- */
-
 // --- 1. Global Configuration ---
 const APP_CONFIG = {
     GITHUB_USER: 'iamsamialaadev',
@@ -26,7 +19,6 @@ const ApiService = {
                 id: item.link.split('/').pop()
             })) : [];
         } catch (e) {
-            console.error("Vimeo Service Failure:", e);
             return [];
         }
     },
@@ -42,7 +34,6 @@ const ApiService = {
                 lang: repo.language || 'Code'
             })) : [];
         } catch (e) {
-            console.error("GitHub Service Failure:", e);
             return [];
         }
     }
