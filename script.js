@@ -11,7 +11,7 @@ const APP_CONFIG = {
     VIMEO_USER: 'iamsamialaa',
     ACTIVATION_OFFSET: 300, // Distance from top to trigger section color
     SCROLL_THRESHOLD: 50,  // Distance to add 'scrolled' class to nav
-    LOADER_DELAY: 200      // Minimum visibility for loader
+    LOADER_DELAY: 300      // Minimum visibility for loader
 };
 
 // --- 2. Services Layer ---
@@ -360,7 +360,7 @@ function portfolio() {
             this.$watch('mobileMenuOpen', value => document.body.style.overflow = value ? 'hidden' : '');
             this.$watch('formData.message', () => this.processLinks());
 
-            AOS.init({ duration: 400, once: true, offset: 50, easing: 'ease-out' });
+            AOS.init({ duration: 500, once: true, offset: 100, easing: 'ease-out' });
         }
     };
 }
