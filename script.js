@@ -11,7 +11,7 @@ const APP_CONFIG = {
     VIMEO_USER: 'iamsamialaa',
     ACTIVATION_OFFSET: 300, // Distance from top to trigger section color
     SCROLL_THRESHOLD: 50,  // Distance to add 'scrolled' class to nav
-    LOADER_DELAY: 500      // Minimum visibility for loader
+    LOADER_DELAY: 300      // Minimum visibility for loader
 };
 
 // --- 2. Services Layer ---
@@ -326,28 +326,31 @@ function portfolio() {
             ThemeService.apply(this.theme);
             this.applyLang();
 
-            // Independent Data Loading using Config
-            ApiService.fetchGitHubRepos(APP_CONFIG.GITHUB_USER).then(g => {
-                this.githubRepos = g;
-                this.loadingGitHub = false;
-                this.$nextTick(() => AOS.refresh());
-            });
-
-            ApiService.fetchVimeoVideos(APP_CONFIG.VIMEO_USER).then(v => {
-                this.vimeoVideos = v;
-                this.loadingVimeo = false;
-                this.$nextTick(() => AOS.refresh());
-            });
-
-            // Loader delay from Config
+            // Hide loader immediately, then load data
             const hideLoader = () => {
-                setTimeout(() => {
-                    const loader = document.getElementById('loader');
-                    if (loader) loader.classList.add('hidden');
-                }, APP_CONFIG.LOADER_DELAY);
+                const loader = document.getElementById('loader');
+                if (loader) loader.classList.add('hidden');
             };
-            if (document.readyState === 'complete') hideLoader();
-            else window.addEventListener('load', hideLoader);
+            if (document.readyState === 'complete') {
+                setTimeout(hideLoader, APP_CONFIG.LOADER_DELAY);
+            } else {
+                window.addEventListener('load', () => setTimeout(hideLoader, APP_CONFIG.LOADER_DELAY));
+            }
+
+            // Lazy load data after page is visible
+            requestIdleCallback(() => {
+                ApiService.fetchGitHubRepos(APP_CONFIG.GITHUB_USER).then(g => {
+                    this.githubRepos = g;
+                    this.loadingGitHub = false;
+                    this.$nextTick(() => AOS.refresh());
+                });
+
+                ApiService.fetchVimeoVideos(APP_CONFIG.VIMEO_USER).then(v => {
+                    this.vimeoVideos = v;
+                    this.loadingVimeo = false;
+                    this.$nextTick(() => AOS.refresh());
+                });
+            });
 
             window.addEventListener('scroll', () => this.handleScroll(), { passive: true });
             window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => {

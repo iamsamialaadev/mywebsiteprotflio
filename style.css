@@ -18,6 +18,9 @@ body { overflow-x: hidden; }
 section { scroll-margin-top: 100px; }
 @media (max-width: 768px) { section { scroll-margin-top: 80px; } }
 
+/* Reduce reflows */
+img { max-width: 100%; height: auto; }
+
 /* --- 2. Animations --- */
 @keyframes gradientBG {
     0%, 100% { background-position: 0% 50%; }
