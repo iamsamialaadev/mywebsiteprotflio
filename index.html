@@ -36,19 +36,23 @@
     <title x-text="t.title">سامي علاء سامي | استراتيجي إبداعي</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
 
-    <!-- Preload Fonts -->
+    <!-- Preconnect & Preload Critical Resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700;900&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&family=Space+Grotesk:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="preload" as="image" href="assets/img/0me.png" fetchpriority="high">
+    <link rel="preload" as="image" href="assets/img/1PrimaryIcon.png">
+    <link rel="preload" as="image" href="assets/img/2WhiteIcon.png">
 
     <link rel="stylesheet" href="style.css">
     <script src="https://cdn.tailwindcss.com"></script>
 
     <!-- Alpine.js & AOS -->
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
 
     <script>
         tailwind.config = {
@@ -75,7 +79,7 @@
     <!-- Navigation -->
     <nav id="main-nav" class="fixed w-full z-50 card-blur px-6 md:px-8 py-4 border-b border-black/5 dark:border-white/5 rounded-none transition-all duration-500">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-8 md:h-10 w-auto transition-transform hover:scale-110" x-cloak>
+            <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="40" height="40" class="h-8 md:h-10 w-auto transition-transform hover:scale-110" x-cloak>
             <div class="hidden lg:flex items-center space-x-6 rtl:space-x-reverse">
                 <template x-for="(val, key) in t.nav" :key="key">
                     <a :href="'#'+key"
@@ -118,7 +122,7 @@
         <div class="absolute inset-0 bg-primary/80 backdrop-blur-lg" @click="mobileMenuOpen = false"></div>
         <div class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white dark:bg-primary shadow-2xl p-8 flex flex-col border-l border-white/10 transition-transform duration-500 transform" :class="mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'">
             <div class="flex justify-between items-center mb-16">
-                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-8 w-auto">
+                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="32" height="32" class="h-8 w-auto">
                 <button @click="mobileMenuOpen = false" class="p-3 bg-brand/10 text-brand rounded-2xl" aria-label="Close Menu" aria-expanded="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
             <nav class="flex flex-col space-y-6 text-start font-black text-3xl">
@@ -134,7 +138,7 @@
     <!-- Hero Section -->
     <section id="hero" class="min-h-screen flex items-center pt-32 pb-20 lg:py-20 px-6 relative overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10 w-full text-center lg:text-start">
-            <div data-aos="fade-up" data-aos-duration="1000">
+            <div data-aos="fade-up" data-aos-duration="500">
                 <h1 class="text-3xl md:text-6xl lg:text-8xl font-black mb-6 leading-[1.2] lg:leading-[1.1]">
                     <span class="text-gray-400 text-lg md:text-3xl font-bold block mb-4" x-text="t.hero.greeting"></span>
                     <span class="text-transparent bg-clip-text bg-gradient-brand animate-gradient" x-text="t.hero.name"></span>
@@ -161,9 +165,9 @@
                     </a>
                 </div>
             </div>
-            <div class="relative mt-6 lg:mt-0" data-aos="zoom-in" data-aos-duration="1500">
+            <div class="relative mt-6 lg:mt-0" data-aos="zoom-in" data-aos-duration="800">
                 <div class="animate-float-premium">
-                    <img src="assets/img/0me.png" alt="Sami Alaa Sami" loading="eager" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
+                    <img src="assets/img/0me.png" alt="Sami Alaa Sami" loading="eager" width="512" height="512" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
                 </div>
             </div>
         </div>
@@ -173,7 +177,7 @@
     <template x-for="(section, idx) in ['about', 'skills', 'portfolio', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact']">
         <section :id="section"
                  x-show="section !== 'vimeo' && section !== 'github' || (section === 'vimeo' && vimeoVideos.length > 0) || (section === 'github' && githubRepos.length > 0)"
-                 class="py-16 md:py-32 px-6" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
+                 class="py-16 md:py-32 px-6 contain-layout" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
             <div class="max-w-7xl mx-auto">
                 <h3 class="text-3xl md:text-5xl font-black mb-12 md:mb-20 text-center text-brand dark:text-accent uppercase tracking-widest px-4" x-text="t.nav[section]"></h3>
 
@@ -224,7 +228,7 @@
                 <!-- Skills Content -->
                 <div x-show="section === 'skills'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
                     <template x-for="(skills, cat, index) in t.skills_list" :key="cat">
-                        <div class="card-blur p-5 md:p-8 hover-lift text-start" data-aos="fade-up" :data-aos-delay="index * 200">
+                        <div class="card-blur p-5 md:p-8 hover-lift text-start" data-aos="fade-up" :data-aos-delay="index * 100">
                             <h4 class="text-lg md:text-xl font-black mb-6 text-brand dark:text-accent border-b border-brand/10 pb-4 flex items-center justify-between">
                                 <span x-text="t.skills_cats[cat]"></span>
                                 <svg class="w-5 h-5 opacity-50" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
@@ -241,9 +245,9 @@
                 <!-- Strategic Portfolio Content -->
                 <div x-show="section === 'portfolio'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-10">
                     <template x-for="(proj, i) in t.portfolio_items" :key="i">
-                        <div class="group relative overflow-hidden rounded-[2rem] card-blur hover-lift shadow-xl h-[350px] md:h-[450px]" data-aos="zoom-in" :data-aos-delay="i*100">
+                        <div class="group relative overflow-hidden rounded-[2rem] card-blur hover-lift shadow-xl h-[350px] md:h-[450px]" data-aos="zoom-in" :data-aos-delay="i*50">
                             <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-                            <img :src="proj.img" alt="Project" @error="handleImageError" loading="lazy" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
+                            <img :src="proj.img" alt="Project" @error="handleImageError" loading="lazy" width="800" height="600" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-6 md:p-10 flex flex-col justify-end text-start">
                                 <span class="text-accent text-[10px] md:text-xs font-black uppercase mb-2" x-text="proj.tags"></span>
                                 <h4 class="text-xl md:text-2xl font-black mb-4 text-white" x-text="proj.name"></h4>
@@ -263,8 +267,8 @@
                             {ar:'المطبوعات الورقية', en:'Print & Stationery', img:'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=800&q=80'},
                             {ar:'إدارة الحسابات', en:'Social Media Mgmt', img:'https://images.unsplash.com/photo-1611162617263-4ec3060a058e?w=800&q=80'}
                         ]" :key="ci">
-                            <div class="card-blur p-3 h-48 sm:h-64 overflow-hidden relative group" data-aos="fade-up" :data-aos-delay="ci*100">
-                                <img :src="cat.img" :alt="lang === 'ar' ? cat.ar : cat.en" @error="handleImageError" loading="lazy" class="w-full h-full object-cover rounded-xl opacity-60 group-hover:opacity-100 group-hover:scale-110 transition duration-700">
+                            <div class="card-blur p-3 h-48 sm:h-64 overflow-hidden relative group" data-aos="fade-up" :data-aos-delay="ci*50">
+                                <img :src="cat.img" :alt="lang === 'ar' ? cat.ar : cat.en" @error="handleImageError" loading="lazy" width="400" height="300" class="w-full h-full object-cover rounded-xl opacity-60 group-hover:opacity-100 group-hover:scale-110 transition duration-700">
                                 <div class="absolute inset-x-3 bottom-3 p-3 bg-white/10 dark:bg-primary/40 backdrop-blur-md rounded-xl border border-white/10 flex items-center justify-center transition-all group-hover:bg-brand group-hover:border-brand">
                                     <span class="text-primary dark:text-white font-black uppercase text-[10px] sm:text-xs tracking-widest text-center" x-text="lang === 'ar' ? cat.ar : cat.en"></span>
                                 </div>
@@ -273,7 +277,7 @@
                     </div>
                     <div class="card-blur p-8 md:p-20 text-center hover-lift relative overflow-hidden group border-2 border-brand/20 min-h-[350px] md:min-h-[400px] flex items-center justify-center">
                         <div class="absolute inset-0 z-0">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" loading="lazy" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" loading="lazy" width="1200" height="800" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-primary/90"></div>
                         </div>
                         <div class="relative z-10 flex flex-col items-center">
@@ -293,7 +297,7 @@
                 <!-- Vimeo Content -->
                 <div x-show="section === 'vimeo'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
                     <template x-for="(video, i) in vimeoVideos.slice(0, 3)" :key="i">
-                        <div class="group relative rounded-[2rem] overflow-hidden card-blur shadow-2xl" data-aos="fade-up" :data-aos-delay="i*100">
+                        <div class="group relative rounded-[2rem] overflow-hidden card-blur shadow-2xl" data-aos="fade-up" :data-aos-delay="i*50">
                             <div class="aspect-video w-full bg-black">
                                 <iframe :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen loading="lazy"></iframe>
                             </div>
@@ -447,7 +451,7 @@
                 </div>
             </div>
             <div class="pt-16 border-t border-black/5 dark:border-white/5 flex flex-col md:flex-row justify-between items-center text-center md:text-start gap-8">
-                <div class="flex-shrink-0"><img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" class="h-16 md:h-24 w-auto transition-transform hover:scale-110" x-cloak></div>
+                <div class="flex-shrink-0"><img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="96" height="96" class="h-16 md:h-24 w-auto transition-transform hover:scale-110" x-cloak></div>
                 <div class="flex flex-col space-y-2 text-gray-500 font-bold uppercase tracking-widest text-xs md:text-sm">
                     <p class="text-base md:text-xl font-black text-primary dark:text-offwhite normal-case" x-text="t.footer.tagline"></p>
                     <p x-text="t.footer.rights + ' ' + new Date().getFullYear()"></p>
