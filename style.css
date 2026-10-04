@@ -13,11 +13,9 @@
 .font-en { font-family: 'Space Grotesk', sans-serif; }
 
 html { scroll-behavior: smooth; overflow-x: hidden; }
-body {
-    overflow-x: hidden;
-}
+body { overflow-x: hidden; }
 
-section { scroll-margin-top: 100px; content-visibility: auto; contain-intrinsic-size: 500px; }
+section { scroll-margin-top: 100px; }
 @media (max-width: 768px) { section { scroll-margin-top: 80px; } }
 
 /* --- 2. Animations --- */
@@ -140,33 +138,3 @@ nav.scrolled {
 .dark .nav-link-custom:hover:not(.active)::after {
     background-color: #8F00FF;
 }
-
-/* Loader Styles */
-#loader {
-    position: fixed;
-    inset: 0;
-    background: #0D1B2A;
-    z-index: 9999;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: opacity 0.5s ease-out, visibility 0.5s;
-}
-
-#loader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.loader-dot {
-    width: 15px;
-    height: 15px;
-    background: #8F00FF;
-    border-radius: 50%;
-    margin: 0 5px;
-    animation: loaderBounce 0.6s infinite alternate;
-}
-
-.loader-dot:nth-child(2) { animation-delay: 0.2s; background: #3EF8C2; }
-.loader-dot:nth-child(3) { animation-delay: 0.4s; }

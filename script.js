@@ -207,7 +207,7 @@ function portfolio() {
         },
 
         handleImageError(e) {
-            e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=800';
+            e.target.src = 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop';
             e.target.classList.add('opacity-40');
         },
 

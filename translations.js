@@ -35,7 +35,7 @@ window.translations = {
             { name: "Portfolio OS", link: "https://www.behance.net/iamsamialaa", desc: "نظام إدارة المحتوى الخاص بالمواقع الشخصية الاحترافية (قريباً).", lang: "Javascript" }
         ],
         portfolio_items: [
-            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }
+            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop", link: "https://cashlyglobal.vercel.app/" }
         ],
         edu_section: { items: [
             { date:"2020 - 2024", title:"بكالوريوس العلوم (Mariculture)", school:"جامعة العريش" },
@@ -80,7 +80,7 @@ window.translations = {
             { name: "Portfolio OS", link: "https://www.behance.net/iamsamialaa", desc: "CMS for professional personal websites (Coming Soon).", lang: "Javascript" }
         ],
         portfolio_items: [
-            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=800", link: "https://cashlyglobal.vercel.app/" }
+            { name: "Cashly Global", tags: "Fintech / AI / Startup", img: "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop", link: "https://cashlyglobal.vercel.app/" }
         ],
         edu_section: { items: [
             { date:"2020 - 2024", title:"B.Sc. in Mariculture", school:"Arish University" },

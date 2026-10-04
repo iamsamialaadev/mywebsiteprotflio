@@ -36,6 +36,26 @@
     <title x-text="t.title">سامي علاء سامي | استراتيجي إبداعي</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
 
+    <!-- Critical CSS -->
+    <style>
+        [x-cloak] { display: none !important; }
+        html { scroll-behavior: smooth; overflow-x: hidden; }
+        body { overflow-x: hidden; }
+        #loader {
+            position: fixed; inset: 0; background: #0D1B2A; z-index: 9999;
+            display: flex; align-items: center; justify-content: center;
+            transition: opacity 0.5s ease-out, visibility 0.5s;
+        }
+        #loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        .loader-dot {
+            width: 15px; height: 15px; background: #8F00FF; border-radius: 50%;
+            margin: 0 5px; animation: loaderBounce 0.6s infinite alternate;
+        }
+        .loader-dot:nth-child(2) { animation-delay: 0.2s; background: #3EF8C2; }
+        .loader-dot:nth-child(3) { animation-delay: 0.4s; }
+        @keyframes loaderBounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+    </style>
+
     <!-- Preconnect & Preload Critical Resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,8 +71,8 @@
 
     <!-- Alpine.js & AOS -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    <script defer src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
-    <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
     <script>
         tailwind.config = {
@@ -167,7 +187,10 @@
             </div>
             <div class="relative mt-6 lg:mt-0" data-aos="zoom-in" data-aos-duration="800">
                 <div class="animate-float-premium">
-                    <img src="assets/img/0me.png" alt="Sami Alaa Sami" loading="eager" width="512" height="512" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
+                    <picture>
+                        <source srcset="assets/img/0me.webp" type="image/webp">
+                        <img src="assets/img/0me.png" alt="Sami Alaa Sami" loading="eager" width="512" height="512" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
+                    </picture>
                 </div>
             </div>
         </div>
@@ -177,7 +200,7 @@
     <template x-for="(section, idx) in ['about', 'skills', 'portfolio', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact']">
         <section :id="section"
                  x-show="section !== 'vimeo' && section !== 'github' || (section === 'vimeo' && vimeoVideos.length > 0) || (section === 'github' && githubRepos.length > 0)"
-                 class="py-16 md:py-32 px-6 contain-layout" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
+                 class="py-16 md:py-32 px-6" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
             <div class="max-w-7xl mx-auto">
                 <h3 class="text-3xl md:text-5xl font-black mb-12 md:mb-20 text-center text-brand dark:text-accent uppercase tracking-widest px-4" x-text="t.nav[section]"></h3>
 
@@ -261,11 +284,11 @@
                 <div x-show="section === 'behance'" class="max-w-6xl mx-auto space-y-10">
                     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 md:gap-6">
                         <template x-for="(cat, ci) in [
-                            {ar:'الهوية البصرية', en:'Visual Identity', img:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=800&q=80'},
-                            {ar:'واجهات المستخدم', en:'UI/UX Design', img:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=800&q=80'},
-                            {ar:'الحملات الإعلانية', en:'Ad Campaigns', img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=800&q=80'},
-                            {ar:'المطبوعات الورقية', en:'Print & Stationery', img:'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=800&q=80'},
-                            {ar:'إدارة الحسابات', en:'Social Media Mgmt', img:'https://images.unsplash.com/photo-1611162617263-4ec3060a058e?w=800&q=80'}
+                            {ar:'الهوية البصرية', en:'Visual Identity', img:'https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?w=400&q=60&auto=format&fit=crop'},
+                            {ar:'واجهات المستخدم', en:'UI/UX Design', img:'https://images.unsplash.com/photo-1558655146-d09347e92766?w=400&q=60&auto=format&fit=crop'},
+                            {ar:'الحملات الإعلانية', en:'Ad Campaigns', img:'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?w=400&q=60&auto=format&fit=crop'},
+                            {ar:'المطبوعات الورقية', en:'Print & Stationery', img:'https://images.unsplash.com/photo-1509343256512-d77a5cb3791b?w=400&q=60&auto=format&fit=crop'},
+                            {ar:'إدارة الحسابات', en:'Social Media Mgmt', img:'https://images.unsplash.com/photo-1611162617263-4ec3060a058e?w=400&q=60&auto=format&fit=crop'}
                         ]" :key="ci">
                             <div class="card-blur p-3 h-48 sm:h-64 overflow-hidden relative group" data-aos="fade-up" :data-aos-delay="ci*50">
                                 <img :src="cat.img" :alt="lang === 'ar' ? cat.ar : cat.en" @error="handleImageError" loading="lazy" width="400" height="300" class="w-full h-full object-cover rounded-xl opacity-60 group-hover:opacity-100 group-hover:scale-110 transition duration-700">
@@ -277,7 +300,7 @@
                     </div>
                     <div class="card-blur p-8 md:p-20 text-center hover-lift relative overflow-hidden group border-2 border-brand/20 min-h-[350px] md:min-h-[400px] flex items-center justify-center">
                         <div class="absolute inset-0 z-0">
-                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=1200&q=80" alt="Creative Background" loading="lazy" width="1200" height="800" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
+                            <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&q=50&auto=format&fit=crop" alt="Creative Background" loading="lazy" width="600" height="400" class="w-full h-full object-cover opacity-20 group-hover:opacity-30 transition-opacity duration-700 group-hover:scale-110">
                             <div class="absolute inset-0 bg-gradient-to-b from-transparent via-primary/50 to-primary/90"></div>
                         </div>
                         <div class="relative z-10 flex flex-col items-center">
