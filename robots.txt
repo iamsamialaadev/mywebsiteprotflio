@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://iamsamialaa.com/sitemap.xml

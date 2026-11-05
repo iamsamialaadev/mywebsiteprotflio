@@ -1,9 +1,8 @@
 <!DOCTYPE html>
-<!-- Performance Optimized: 57+ Score -->
 <html lang="ar" dir="rtl" x-data="portfolio()" x-init="init()" :lang="lang" :dir="dir" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="سامي علاء سامي - مؤسس NinJa، استراتيجي إبداعي، مدير مبيعات وتسويق، ومطور تطبيقات.">
 
     <!-- Open Graph / Social Sharing -->
@@ -11,8 +10,15 @@
     <meta property="og:url" content="https://iamsamialaa.com/">
     <meta property="og:title" content="Sami Alaa Sami | Creative Strategist & Dev">
     <meta property="og:description" content="نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية. استكشف أعمالي الريادية والإبداعية.">
-    <meta property="og:image" content="assets/img/0me.png">
-    <meta property="twitter:card" content="summary_large_image">
+    <meta property="og:image" content="https://iamsamialaa.com/assets/img/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="ar_AR">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Sami Alaa Sami | Creative Strategist & Dev">
+    <meta name="twitter:image" content="https://iamsamialaa.com/assets/img/og-image.jpg">
+    <meta name="author" content="Sami Alaa Sami">
     <meta name="theme-color" content="#0D1B2A">
     <link rel="canonical" href="https://iamsamialaa.com/">
 
@@ -23,7 +29,7 @@
       "@type": "Person",
       "name": "Sami Alaa Sami",
       "url": "https://iamsamialaa.com/",
-      "image": "https://iamsamialaa.com/assets/img/0me.png",
+      "image": "https://iamsamialaa.com/assets/img/og-image.jpg",
       "jobTitle": "Founder of NinJa | Creative Strategist & App Developer",
       "sameAs": [
         "https://linkedin.com/in/iamsamialaa",
@@ -36,6 +42,7 @@
 
     <title x-text="t.title">سامي علاء سامي | استراتيجي إبداعي</title>
     <link rel="icon" type="image/x-icon" href="assets/img/favicon.ico">
+    <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
 
     <!-- Critical CSS -->
     <style>
@@ -60,31 +67,17 @@
     <!-- Preconnect & Preload Critical Resources -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preconnect" href="https://cdn.tailwindcss.com" crossorigin>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <link rel="preload" as="image" href="assets/img/0me.webp" fetchpriority="high">
-    <link rel="preload" as="image" href="assets/img/1PrimaryIcon.png">
-    <link rel="preload" as="image" href="assets/img/2WhiteIcon.png">
+    <link rel="preload" as="image" href="assets/img/0me-640.webp" fetchpriority="high">
 
-    <link rel="preload" href="style.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind.css">
+    <link rel="stylesheet" href="style.css">
 
     <!-- Alpine.js & AOS -->
     <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    colors: { primary: '#0D1B2A', brand: '#8F00FF', accent: '#3EF8C2', offwhite: '#F5F5F5' },
-                    fontFamily: { arabic: ['Cairo', 'sans-serif'], english: ['Space Grotesk', 'sans-serif'] }
-                }
-            }
-        }
-    </script>
 </head>
 <body class="bg-offwhite dark:bg-primary text-primary dark:text-offwhite transition-colors duration-500 overflow-x-hidden relative" :class="lang === 'ar' ? 'font-ar' : 'font-en'">
     <!-- Loader -->
@@ -94,12 +87,13 @@
         <div class="loader-dot"></div>
     </div>
 
+    <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[100] focus:bg-brand focus:text-white focus:px-4 focus:py-2 focus:rounded-lg">Skip to content</a>
     <div id="scroll-progress"></div>
 
     <!-- Navigation -->
     <nav id="main-nav" class="fixed w-full z-50 card-blur px-6 md:px-8 py-4 border-b border-black/5 dark:border-white/5 rounded-none transition-all duration-500">
         <div class="max-w-7xl mx-auto flex justify-between items-center">
-            <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="40" height="40" class="h-8 md:h-10 w-auto transition-transform hover:scale-110" x-cloak>
+            <img :src="isDark ? 'assets/img/2WhiteIcon.webp' : 'assets/img/1PrimaryIcon.webp'" alt="Sami Alaa Sami logo" width="40" height="40" class="h-8 md:h-10 w-auto transition-transform hover:scale-110" x-cloak>
             <div class="hidden lg:flex items-center space-x-6 rtl:space-x-reverse">
                 <template x-for="(val, key) in t.nav" :key="key">
                     <a :href="'#'+key"
@@ -142,7 +136,7 @@
         <div class="absolute inset-0 bg-primary/80 backdrop-blur-lg" @click="mobileMenuOpen = false"></div>
         <div class="absolute right-0 top-0 bottom-0 w-[80%] max-w-sm bg-white dark:bg-primary shadow-2xl p-8 flex flex-col border-l border-white/10 transition-transform duration-500 transform" :class="mobileMenuOpen ? 'translate-x-0' : 'translate-x-full'">
             <div class="flex justify-between items-center mb-16">
-                <img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="32" height="32" class="h-8 w-auto">
+                <img :src="isDark ? 'assets/img/2WhiteIcon.webp' : 'assets/img/1PrimaryIcon.webp'" alt="Sami Alaa Sami logo" width="32" height="32" class="h-8 w-auto">
                 <button @click="mobileMenuOpen = false" class="p-3 bg-brand/10 text-brand rounded-2xl" aria-label="Close Menu" aria-expanded="true"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-width="3" stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path></svg></button>
             </div>
             <nav class="flex flex-col space-y-6 text-start font-black text-3xl">
@@ -156,7 +150,8 @@
     </div>
 
     <!-- Hero Section -->
-    <section id="hero" class="min-h-screen flex items-center pt-32 pb-20 lg:py-20 px-6 relative overflow-hidden">
+    <main id="content">
+        <section id="hero" class="min-h-screen flex items-center pt-32 pb-20 lg:py-20 px-6 relative overflow-hidden">
         <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-8 lg:gap-12 items-center relative z-10 w-full text-center lg:text-start">
             <div data-aos="fade-up" data-aos-duration="500">
                 <h1 class="text-3xl md:text-6xl lg:text-8xl font-black mb-6 leading-[1.2] lg:leading-[1.1]">
@@ -187,7 +182,7 @@
             </div>
             <div class="relative mt-6 lg:mt-0" data-aos="zoom-in" data-aos-duration="800">
                 <div class="animate-float-premium">
-                    <img src="assets/img/0me.webp" alt="Sami Alaa Sami" loading="eager" width="512" height="512" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
+                    <img src="assets/img/0me-640.webp" alt="Sami Alaa Sami" loading="eager" fetchpriority="high" width="512" height="512" class="rounded-[2rem] w-full max-w-[280px] md:max-w-md lg:max-w-lg mx-auto shadow-2xl grayscale hover:grayscale-0 transition duration-1000 border-4 border-white/5">
                 </div>
             </div>
         </div>
@@ -267,7 +262,7 @@
                     <template x-for="(proj, i) in t.portfolio_items" :key="i">
                         <div class="group relative overflow-hidden rounded-[2rem] card-blur hover-lift shadow-xl h-[350px] md:h-[450px]" data-aos="zoom-in" :data-aos-delay="i*50">
                             <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-                            <img :src="proj.img" alt="Project" @error="handleImageError" loading="lazy" width="800" height="600" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
+                            <img :src="proj.img" :alt="proj.title || proj.name || 'Project'" @error="handleImageError" loading="lazy" width="800" height="600" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-6 md:p-10 flex flex-col justify-end text-start">
                                 <span class="text-accent text-[10px] md:text-xs font-black uppercase mb-2" x-text="proj.tags"></span>
                                 <h4 class="text-xl md:text-2xl font-black mb-4 text-white" x-text="proj.name"></h4>
@@ -319,7 +314,7 @@
                     <template x-for="(video, i) in vimeoVideos.slice(0, 3)" :key="i">
                         <div class="group relative rounded-[2rem] overflow-hidden card-blur shadow-2xl" data-aos="fade-up" :data-aos-delay="i*50">
                             <div class="aspect-video w-full bg-black">
-                                <iframe :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen loading="lazy"></iframe>
+                                <iframe :title="video.name" :src="'https://player.vimeo.com/video/' + video.id" class="w-full h-full" style="border:0" allowfullscreen loading="lazy"></iframe>
                             </div>
                             <div class="p-6 text-start">
                                 <h4 class="text-lg md:text-xl font-black text-primary dark:text-white line-clamp-1" x-text="video.name"></h4>
@@ -440,6 +435,7 @@
         </section>
     </template>
 
+    </main>
     <footer class="py-20 px-6 border-t border-black/5 dark:border-white/5 bg-black/5 dark:bg-black/40">
         <div class="max-w-7xl mx-auto">
             <div class="grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12 mb-16 text-start">
@@ -471,7 +467,7 @@
                 </div>
             </div>
             <div class="pt-16 border-t border-black/5 dark:border-white/5 flex flex-col md:flex-row justify-between items-center text-center md:text-start gap-8">
-                <div class="flex-shrink-0"><img :src="isDark ? 'assets/img/2WhiteIcon.png' : 'assets/img/1PrimaryIcon.png'" alt="Logo" width="96" height="96" class="h-16 md:h-24 w-auto transition-transform hover:scale-110" x-cloak></div>
+                <div class="flex-shrink-0"><img :src="isDark ? 'assets/img/2WhiteIcon.webp' : 'assets/img/1PrimaryIcon.webp'" alt="Sami Alaa Sami logo" width="96" height="96" class="h-16 md:h-24 w-auto transition-transform hover:scale-110" x-cloak></div>
                 <div class="flex flex-col space-y-2 text-gray-500 font-bold uppercase tracking-widest text-xs md:text-sm">
                     <p class="text-base md:text-xl font-black text-primary dark:text-offwhite normal-case" x-text="t.footer.tagline"></p>
                     <p x-text="t.footer.rights + ' ' + new Date().getFullYear()"></p>

@@ -322,11 +322,8 @@ function portfolio() {
                 const loader = document.getElementById('loader');
                 if (loader) loader.classList.add('hidden');
             };
-            if (document.readyState === 'complete') {
-                setTimeout(hideLoader, APP_CONFIG.LOADER_DELAY);
-            } else {
-                window.addEventListener('load', () => setTimeout(hideLoader, APP_CONFIG.LOADER_DELAY));
-            }
+            // Alpine runs after DOM is parsed; don't block on third-party assets (window 'load')
+            requestAnimationFrame(() => setTimeout(hideLoader, 50));
 
             // Lazy load data after page is visible
             requestIdleCallback(() => {

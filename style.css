@@ -125,7 +125,7 @@ nav.scrolled {
 
 /* --- 5. Utilities & Effects --- */
 .bg-gradient-brand {
-    background: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
+    background-image: linear-gradient(-45deg, #8F00FF, #3EF8C2, #0D1B2A, #8F00FF);
     background-size: 400% 400%;
 }
 
@@ -140,4 +140,11 @@ nav.scrolled {
 
 .dark .nav-link-custom:hover:not(.active)::after {
     background-color: #8F00FF;
+}
+
+/* --- 6. Accessibility --- */
+:focus-visible { outline: 2px solid #3EF8C2; outline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
