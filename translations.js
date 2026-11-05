@@ -3,44 +3,30 @@ window.translations={
     lang_title:'اللغة',theme_title:'المظهر',
     title:'سامي علاء سامي | استراتيجي إبداعي وخبير مبيعات',
     nav:{about:'عني',skills:'المهارات',portfolio:'الأعمال الريادية',github:'المشاريع البرمجية',behance:'معرض التصاميم',vimeo:'الإنتاج المرئي',experience:'المسار المهني',education:'التعليم',contact:'تواصل معي'},
-    hero:{greeting:'مرحباً بك، أنا',name:'سامي علاء سامي',status:'متاح للتعاون الإبداعي',role:'رائد أعمال تقني | استراتيجي إبداعي | مطور تطبيقات',cta_work:'تواصل معي',cta_cv:'تحميل السيرة الذاتية',cta_contact:'لنبدأ العمل'},
+    hero:{greeting:'مرحباً بك، أنا',name:'سامي علاء سامي',status:'متاح للتعاون الإبداعي',role:"مؤسس NinJa | استراتيجي إبداعي | مدير مبيعات وتسويق | مطور تطبيقات",cta_work:'تواصل معي',cta_cv:'تحميل السيرة الذاتية',cta_contact:'لنبدأ العمل'},
     about:{
       title:"لا أكتفي بالتصميم؛ أنا أبني كيانات تجارية متكاملة.",
-      summary:"بفضل خبرتي مع أكثر من 50 عميلاً دولياً، أعمل في نقطة التقاء الاستراتيجية، الابتكار الإبداعي، وتكنولوجيا الحلول الرقمية.",
+      summary:"أعمل في نقطة التقاء البراند والتسويق والمبيعات والتكنولوجيا. بنيت براندات من الصفر في الصحة والمطاعم والسياحة والتعليم، وأسست منظومة NinJa للمنتجات والشركات الرقمية.",
       pillars:["استراتيجية التسويق","الابتكار الإبداعي","تكنولوجيا الحلول"],
-      stats:"مشروع ناجح"
+      stats:"سنوات خبرة"
     },
     skills_cats:{strategy:"الإدارة والاستراتيجية",creative:"التصميم والهوية البصرية",leadership:"القيادة وتطوير الأعمال",tech:"البناء البرمجي (Tech Stack)"},
     skills_list:{
       strategy:["المبيعات والتسويق","استراتيجية العلامة التجارية","اختراق النمو (Growth Hacking)","تحليل السوق"],
       creative:["الهوية البصرية","UI/UX Architecture","الحملات الإعلانية","المطبوعات الورقية","إدارة حسابات التواصل"],
-      tech:["Flutter / Dart","Firebase","Tailwind CSS","Alpine.js","Git & GitHub"],
+      tech:["Flutter / Dart","Next.js / React","Firebase","Tailwind CSS","Cloudinary","Vercel","Alpine.js","Git & GitHub"],
       leadership:["بناء الفرق","إدارة العمليات (HR)","إطلاق المنتجات","الابتكار في الأعمال"]
     },
-    experience:[
-      {featured:true,date:"يناير 2025 - الآن",title:"Founder & CEO",company:"Cashly",desc:"قيادة الرؤية المستقبلية لمنصة كاشلي، أول منظومة مالية ذكية مدعومة بالذكاء الاصطناعي لإعادة صياغة التعاملات المالية."},
-      {date:"أكتوبر 2024 - الآن",title:"Sales & Marketing Manager",company:"Petra Concrete",desc:"توجيه دفة التسويق والمبيعات في 3 أسواق إقليمية وبناء استراتيجيات التوسع."},
-      {date:"يونيو 2024 - سبتمبر 2024",title:"HR Operations Supervisor",company:"Petra Concrete",desc:"هيكلة العمليات الإدارية وتحسين بيئة العمل لرفع كفاءة الأداء المؤسسي."},
-      {date:"فبراير 2024 - مايو 2024",title:"Marketing Specialist",company:"Petra Concrete",desc:"تنفيذ حملات تسويقية مستهدفة لتعزيز الوعي بالعلامة التجارية في قطاع الخرسانة."},
-      {date:"يناير 2024 - فبراير 2024",title:"Creative Brand Director",company:"Reaya Labs",desc:"بناء الهوية البصرية المتكاملة للمختبرات الطبية بما يضمن التميز والموثوقية."},
-      {date:"أغسطس 2021 - الآن",title:"Freelance Brand Consultant",company:"Independent",desc:"استشارات وبناء هويات تجارية لأكثر من 50 عميل في مختلف الصناعات."},
-      {date:"2023 - 2024",title:"Brand Director",company:"Al-Shifa Center",desc:"إدارة الحضور الرقمي والمكانة الذهنية للعلامة الطبية بأسلوب ابتكاري."}
-    ],
+    experience:[{"featured": true, "date": "2026 - الآن", "title": "Founder", "company": "NinJa", "desc": "تأسيس منظومة NinJa الرقمية: شركة TAVRYN لبناء البراندات والمشروعات، ومنتجات Cashly وورد وOUTFITI وDAYIN."}, {"date": "يونيو 2026 - الآن", "title": "Founder & CEO", "company": "Cashly", "desc": "بناء منصة Cashly المالية من الفكرة للإطلاق: الرؤية، المنتج، الهوية، وخطة الدخول للسوق."}, {"date": "يونيو 2026 - الآن", "title": "Sales & Marketing Manager", "company": "Petra Concrete Repairing", "desc": "قيادة استراتيجيات المبيعات والتسويق والإشراف على فرق المبيعات والتسويق — مصر والسعودية والإمارات."}, {"date": "مايو 2026 - الآن", "title": "HR Operations Supervisor & Social Media Supervisor", "company": "Petra Concrete Repairing", "desc": "الإشراف على عمليات الموارد البشرية في 3 دول، وإدارة حسابات السوشيال وفريقها وجداول النشر."}, {"date": "مارس 2026 - مايو 2026", "title": "Sales & Marketing Specialist", "company": "Petra Concrete Repairing", "desc": "دعم الحملات وخطط المحتوى وجذب العملاء — وترقّيت لمدير المبيعات والتسويق."}, {"date": "مارس 2026 - الآن", "title": "Volunteer Creative Director", "company": "مجمع الناصرية القرآني", "desc": "بناء المبادرة من الفكرة: الاسم والهوية والسوشيال وتنظيم مسابقة رمضان القرآنية."}, {"date": "فبراير 2026 - الآن", "title": "Creative Brand Director & Marketing Designer", "company": "Reaya Medical Labs", "desc": "بناء البراند من الصفر: الاسم، اللوجو، الهوية، المطبوعات، اللافتات، اليونيفورم، والسوشيال."}, {"date": "أغسطس 2025 - يناير 2026", "title": "Brand Director & Marketing Strategist", "company": "GoMisr", "desc": "هوية بصرية وإعلانات ومحتوى لمنصة نقل ورحلات سياحية في شرم الشيخ ودهب وطابا والقاهرة."}, {"date": "يوليو 2025 - مارس 2026", "title": "Creative Brand Director & Marketing Strategist", "company": "مشويات عبده", "desc": "الهوية البصرية والمنيو والحملات والمحتوى والحضور الرقمي للمطعم."}, {"date": "نوفمبر 2024 - أبريل 2026", "title": "Brand Director & Marketing Strategist", "company": "مركز الشفاء الطبي — د. محمد هبلة", "desc": "بناء البراند من الاسم للهوية والحملات والمطبوعات والسوشيال."}, {"date": "أغسطس 2021 - الآن", "title": "Freelance Brand & Marketing Designer", "company": "Freelance", "desc": "هويات بصرية وأدلة براند ومحتوى سوشيال وإعلانات ومطبوعات لعملاء في مجالات مختلفة."}, {"date": "يوليو 2021 - مايو 2024", "title": "Founder & Graphic Designer", "company": "The Shark", "desc": "مبادرة تعليمية للاستزراع المائي: الهوية والمحتوى وإدارة الصفحات."}],
     portfolio:{view:"استعرض المشروع"},
     vimeo_more:"المزيد من الإنتاج المرئي",
     github_more:"تصفح مستودعات الأكواد",
-    github_featured:[
-      {name:"Cashly Global",link:"https://cashlyglobal.vercel.app/",desc:"منظومة مالية ذكية مبنية باستخدام Flutter و Firebase.",lang:"Flutter"},
-      {name:"Brand Strategy Tool",link:"https://www.behance.net/iamsamialaa",desc:"أداة تحليلية لبناء استراتيجيات العلامات التجارية (قريباً).",lang:"Dart"},
-      {name:"Portfolio OS",link:"https://www.behance.net/iamsamialaa",desc:"نظام إدارة المحتوى الخاص بالمواقع الشخصية الاحترافية (قريباً).",lang:"Javascript"}
-    ],
-    portfolio_items:[
-      {name:"Cashly Global",tags:"Fintech / AI / Startup",img:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop",link:"https://cashlyglobal.vercel.app/"}
-    ],
+    github_featured:[{"name": "Protea Kids", "link": "https://proteakids.vercel.app/", "desc": "متجر ملابس أطفال: عربي/إنجليزي، فاتح/داكن، لوحة تحكم للمنتجات — Next.js و Firebase و Cloudinary.", "lang": "Next.js"}, {"name": "Wird — ورد", "link": "https://ninja.vercel.app/", "desc": "منصة مجانية لسماع القرآن وتصفح المصحف بالخط الكوفي — Android و iOS والويب.", "lang": "Flutter"}, {"name": "Cashly Global", "link": "https://cashlyglobal.vercel.app/", "desc": "منصة لإدارة الأموال والمصروفات الشخصية.", "lang": "Flutter"}],
+    portfolio_items:[{"name": "NinJa", "tags": "Digital Brand Ecosystem / The Future Is Us.", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "NinJa TAVRYN", "tags": "Brand & Venture Building / A Vision Beyond.", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "Cashly Global", "tags": "Fintech / Personal Finance", "img": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop", "link": "https://cashlyglobal.vercel.app/"}, {"name": "Wird — ورد", "tags": "Quran / Flutter / Android · iOS · Web", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "OUTFITI", "tags": "Fashion / Looks / Wardrobe", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "DAYIN", "tags": "Daily Life / Health / Gym", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}],
     edu_section:{items:[
       {date:"2020 - 2024",title:"بكالوريوس العلوم (Mariculture)",school:"جامعة العريش"},
       {date:"2024 - 2025",title:"دبلومة الفريلانس الاحترافي",school:"وزارة الاتصالات - ITIDA"},
-      {date:"أغسطس 2023",title:"تدريب مكثف - Flutter Track",school:"معهد تكنولوجيا المعلومات (ITI)"}
+      {date:"أغسطس 2023",title:"تدريب مكثف - Flutter Track",school:"معهد تكنولوجيا المعلومات (ITI)"},{"date": "2024", "title": "Leadership Course", "school": "HP LIFE (HP Foundation)"},{"date": "2021", "title": "Computer Basics, ICDL, Microsoft Office", "school": "إدراك"}
     ]},
     contact:{title:"تواصل معي مباشرة",form_name:"الاسم الكريم",form_email:"البريد الإلكتروني",form_msg:"كيف يمكنني مساعدتك؟",form_submit:"إرسال عبر واتساب",success_msg:"تم استلام رسالتك! سيتم توجيهك الآن لمتابعة النقاش عبر واتساب.",form_services_title:"ما هي الخدمة التي تهتم بها؟",services:["استراتيجية علامة تجارية","تصميم الهوية البصرية","تطوير تطبيقات UI/UX","مطبوعات وهوية ورقية","إدارة حسابات تواصل"],direct_title:"قنوات التواصل",direct_desc:"أنا متاح دائماً للنقاش حول المشاريع الطموحة.",email_label:"راسلني إلكترونياً",phone_label:"اتصال مباشر",location_label:"المقر الرئيسي",location_val:"جمهورية مصر العربية",detected_links:"الروابط المكتشفة"},
     footer:{tagline:"نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية.",links_title:"روابط سريعة",contact_title:"تواصل",social_title:"تابعني برمجياً وفنياً",rights:"© جميع الحقوق محفوظة"}
@@ -48,44 +34,30 @@ window.translations={
   en:{
     title:'Sami Alaa Sami | Creative Strategist & Marketing Expert',
     nav:{about:'About',skills:'Expertise',portfolio:'Ventures',github:'Dev Projects',behance:'Design Lab',vimeo:'Vimeo',experience:'Experience',education:'Education',contact:'Contact'},
-    hero:{greeting:"Welcome, I'm",name:'Sami Alaa Sami',status:'Open for Collaboration',role:'Tech Entrepreneur | Creative Strategist | App Developer',cta_work:'Contact Me',cta_cv:'Download CV',cta_contact:'Let\'s Connect'},
+    hero:{greeting:"Welcome, I'm",name:'Sami Alaa Sami',status:'Open for Collaboration',role:"Founder of NinJa | Creative Strategist | Sales & Marketing Manager | App Developer",cta_work:'Contact Me',cta_cv:'Download CV',cta_contact:'Let\'s Connect'},
     about:{
       title:"I don't just design; I architect business ecosystems.",
-      summary:"With a track record of 50+ successful client projects, I work at the intersection of marketing strategy, creative innovation, and digital technology.",
+      summary:"I work at the intersection of branding, marketing, sales and technology. I have built brands from scratch in healthcare, restaurants, tourism and education, and founded NinJa — an ecosystem of digital products and companies.",
       pillars:["Marketing Strategy","Creative Innovation","Digital Technology"],
-      stats:"Successful Projects"
+      stats:"Years of Experience"
     },
     skills_cats:{strategy:"Management & Strategy",creative:"Design & Visual Identity",leadership:"Leadership & Business Dev",tech:"Software Construction"},
     skills_list:{
       strategy:["Sales & Marketing","Brand Strategy","Growth Hacking","Market Analysis"],
       creative:["Visual Identity","UI/UX Architecture","Ad Campaigns","Print & Stationery","Social Media Management"],
-      tech:["Flutter / Dart","Firebase","Tailwind CSS","Alpine.js","Git & GitHub"],
+      tech:["Flutter / Dart","Next.js / React","Firebase","Tailwind CSS","Cloudinary","Vercel","Alpine.js","Git & GitHub"],
       leadership:["Team Building","HR Operations","Product Launch","Business Innovation"]
     },
-    experience:[
-      {featured:true,date:"Jan 2025 - Present",title:"Founder & CEO",company:"Cashly",desc:"Leading the vision for Cashly, an AI-powered financial ecosystem designed to revolutionize modern banking."},
-      {date:"Oct 2024 - Present",title:"Sales & Marketing Manager",company:"Petra Concrete",desc:"Orchestrating regional marketing efforts across 3 countries."},
-      {date:"June 2024 - Sept 2024",title:"HR Operations Supervisor",company:"Petra Concrete",desc:"Structuring administrative workflows and optimizing workplace environments."},
-      {date:"Feb 2024 - May 2024",title:"Marketing Specialist",company:"Petra Concrete",desc:"Executing data-driven marketing campaigns."},
-      {date:"Jan 2024 - Feb 2024",title:"Creative Brand Director",company:"Reaya Labs",desc:"Full branding architecture for medical institutions."},
-      {date:"2021 - Present",title:"Brand Consultant",company:"Independent",desc:"Designing comprehensive brand identities for 50+ clients."},
-      {date:"2023 - 2024",title:"Brand Director",company:"Al-Shifa Center",desc:"Managing digital presence and brand positioning."}
-    ],
+    experience:[{"featured": true, "date": "2026 - Present", "title": "Founder", "company": "NinJa", "desc": "Founded the NinJa digital ecosystem: NinJa TAVRYN (brand & venture building) and digital products Cashly, Wird, OUTFITI and DAYIN."}, {"date": "Jun 2026 - Present", "title": "Founder & CEO", "company": "Cashly", "desc": "Building the Cashly financial platform from concept to launch: vision, product, brand and go-to-market."}, {"date": "Jun 2026 - Present", "title": "Sales & Marketing Manager", "company": "Petra Concrete Repairing", "desc": "Leading sales and marketing strategy and supervising Sales and Marketing teams across Egypt, Saudi Arabia and the UAE."}, {"date": "May 2026 - Present", "title": "HR Operations Supervisor & Social Media Supervisor", "company": "Petra Concrete Repairing", "desc": "Supervising HR operations across 3 countries and managing social media accounts, team and publishing schedules."}, {"date": "Mar 2026 - May 2026", "title": "Sales & Marketing Specialist", "company": "Petra Concrete Repairing", "desc": "Supported campaigns, content plans and lead generation — promoted to Sales & Marketing Manager."}, {"date": "Mar 2026 - Present", "title": "Volunteer Creative Director", "company": "Al-Nasiriyah Quranic Complex", "desc": "Built the initiative from the idea: naming, identity, social media and the annual Ramadan Quran competition."}, {"date": "Feb 2026 - Present", "title": "Creative Brand Director & Marketing Designer", "company": "Reaya Medical Labs", "desc": "Brand built from scratch: naming, logo, identity, print, signage, uniforms and social media."}, {"date": "Aug 2025 - Jan 2026", "title": "Brand Director & Marketing Strategist", "company": "GoMisr", "desc": "Brand visuals, ad creatives and content for a tourist transport & travel platform in Sharm El Sheikh, Dahab, Taba and Cairo."}, {"date": "Jul 2025 - Mar 2026", "title": "Creative Brand Director & Marketing Strategist", "company": "Meshweyat Abdo Restaurant", "desc": "Visual identity, menus, campaigns, content and digital presence."}, {"date": "Nov 2024 - Apr 2026", "title": "Brand Director & Marketing Strategist", "company": "Al-Shifa Medical Center — Dr. Mohamed Hoballa", "desc": "Brand built from naming to identity, campaigns, print and social media."}, {"date": "Aug 2021 - Present", "title": "Freelance Brand & Marketing Designer", "company": "Freelance", "desc": "Brand identities, guidelines, social content, ad creatives and print for clients across industries."}, {"date": "Jul 2021 - May 2024", "title": "Founder & Graphic Designer", "company": "The Shark", "desc": "Aquaculture education initiative: identity, content and page management."}],
     portfolio:{view:"View Project"},
     vimeo_more:"Watch More Videos",
     github_more:"View Code Repos",
-    github_featured:[
-      {name:"Cashly Global",link:"https://cashlyglobal.vercel.app/",desc:"Smart financial ecosystem built with Flutter and Firebase.",lang:"Flutter"},
-      {name:"Brand Strategy Tool",link:"https://www.behance.net/iamsamialaa",desc:"Analytical tool for building brand strategies (Coming Soon).",lang:"Dart"},
-      {name:"Portfolio OS",link:"https://www.behance.net/iamsamialaa",desc:"CMS for professional personal websites (Coming Soon).",lang:"Javascript"}
-    ],
-    portfolio_items:[
-      {name:"Cashly Global",tags:"Fintech / AI / Startup",img:"https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop",link:"https://cashlyglobal.vercel.app/"}
-    ],
+    github_featured:[{"name": "Protea Kids", "link": "https://proteakids.vercel.app/", "desc": "Kids clothing store: Arabic/English, light/dark, product dashboard — Next.js, Firebase and Cloudinary.", "lang": "Next.js"}, {"name": "Wird", "link": "https://ninja.vercel.app/", "desc": "Free Quran listening & Mushaf platform in Kufi script — Android, iOS and Web.", "lang": "Flutter"}, {"name": "Cashly Global", "link": "https://cashlyglobal.vercel.app/", "desc": "Personal money & expense management platform.", "lang": "Flutter"}],
+    portfolio_items:[{"name": "NinJa", "tags": "Digital Brand Ecosystem / The Future Is Us.", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "NinJa TAVRYN", "tags": "Brand & Venture Building / A Vision Beyond.", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "Cashly Global", "tags": "Fintech / Personal Finance", "img": "https://images.unsplash.com/photo-1563986768609-322da13575f3?w=400&q=60&auto=format&fit=crop", "link": "https://cashlyglobal.vercel.app/"}, {"name": "Wird — ورد", "tags": "Quran / Flutter / Android · iOS · Web", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "OUTFITI", "tags": "Fashion / Looks / Wardrobe", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}, {"name": "DAYIN", "tags": "Daily Life / Health / Gym", "img": "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=400&q=60&auto=format&fit=crop", "link": "https://ninja.vercel.app/"}],
     edu_section:{items:[
       {date:"2020 - 2024",title:"B.Sc. in Mariculture",school:"Arish University"},
       {date:"2024 - 2025",title:"Professional Freelancing Diploma",school:"ITIDA - Ministry of Communications"},
-      {date:"Aug 2023",title:"Intensive Flutter Training",school:"Information Technology Institute (ITI)"}
+      {date:"Aug 2023",title:"Intensive Flutter Training",school:"Information Technology Institute (ITI)"},{"date": "2024", "title": "Leadership Course", "school": "HP LIFE (HP Foundation)"},{"date": "2021", "title": "Computer Basics, ICDL, Microsoft Office", "school": "Edraak"}
     ]},
     contact:{title:"Direct Contact",form_name:"Full Name",form_email:"Email Address",form_msg:"How can I help you?",form_submit:"Send via WhatsApp",success_msg:"Thank you! Redirecting you to WhatsApp.",form_services_title:"What service are you interested in?",services:["Brand Strategy","Visual Identity Design","UI/UX App Development","Print & Stationery","Social Media Management"],direct_title:"Channels",direct_desc:"Always open to discussing ambitious projects.",email_label:"Send an Email",phone_label:"Direct Call",location_label:"Base",location_val:"Egypt",detected_links:"Detected Links"},
     footer:{tagline:"Building business systems, not just visuals.",links_title:"Navigation",contact_title:"Reach Out",social_title:"Follow My Work",rights:"© All rights reserved"}
