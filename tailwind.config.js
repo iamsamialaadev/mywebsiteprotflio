@@ -1,1 +1,1 @@
-module.exports={content:['./index.html','./script.js','./translations.js'],darkMode:'class',theme:{extend:{colors:{primary:'#0D1B2A',brand:'#8F00FF',accent:'#3EF8C2',offwhite:'#F5F5F5'},fontFamily:{arabic:['Cairo','sans-serif'],english:['Space Grotesk','sans-serif']}}}}
+module.exports={content:['./index.html','./script.js','./translations.js'],darkMode:'class',theme:{extend:{colors:{primary:'#0D1B2A',brand:'#8F00FF',accent:'#3EF8C2',offwhite:'#F5F5F5'},fontFamily:{arabic:['Kufam','Segoe UI','Arial','sans-serif'],english:['Space Grotesk','sans-serif']}}}}

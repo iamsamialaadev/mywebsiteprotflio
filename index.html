@@ -86,14 +86,15 @@
     </style>
 
     <!-- Preconnect & Preload Critical Resources -->
+    <link rel="preload" href="assets/fonts/Kufam.ttf" as="font" type="font/ttf" crossorigin>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <link rel="preload" as="image" href="assets/img/0me-640.webp" fetchpriority="high">
 
-    <link rel="stylesheet" href="tailwind.css">
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="tailwind.css?v=20261108">
+    <link rel="stylesheet" href="style.css?v=20261108">
 
     <!-- Alpine.js & AOS -->
     <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -526,8 +527,8 @@
     </div>
 
     <!-- Scripts -->
-    <script src="translations.js"></script>
-    <script src="script.js"></script>
+    <script src="translations.js?v=20261108"></script>
+    <script src="script.js?v=20261108"></script>
     <script src="https://unpkg.com/alpinejs@3.14.0/dist/cdn.min.js" defer></script>
 </body>
 </html>
