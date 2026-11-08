@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="سامي علاء سامي - مؤسس NinJa، استراتيجي إبداعي، مدير مبيعات وتسويق، ومطور تطبيقات.">
+    <meta name="description" content="سامي علاء سامي - مؤسس NinJa، مؤسس ورئيس تنفيذي TAVRYN، استراتيجي إبداعي، مدير مبيعات وتسويق، ومطور تطبيقات.">
 
     <!-- Open Graph / Social Sharing -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://iamsamialaa.com/">
-    <meta property="og:title" content="Sami Alaa Sami | Creative Strategist & Dev">
+    <meta property="og:title" content="Sami Alaa Sami | Founder @NinJa · Founder & CEO @TAVRYN">
     <meta property="og:description" content="نبني أنظمة أعمال متكاملة، لا مجرد واجهات بصرية. استكشف أعمالي الريادية والإبداعية.">
     <meta property="og:image" content="https://iamsamialaa.com/assets/img/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -16,7 +16,7 @@
     <meta property="og:locale" content="ar_AR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="Sami Alaa Sami | Creative Strategist & Dev">
+    <meta name="twitter:title" content="Sami Alaa Sami | Founder @NinJa · Founder & CEO @TAVRYN">
     <meta name="twitter:image" content="https://iamsamialaa.com/assets/img/og-image.jpg">
     <meta name="author" content="Sami Alaa Sami">
     <meta name="theme-color" content="#0D1B2A">
@@ -30,11 +30,32 @@
       "name": "Sami Alaa Sami",
       "url": "https://iamsamialaa.com/",
       "image": "https://iamsamialaa.com/assets/img/og-image.jpg",
-      "jobTitle": "Founder of NinJa | Creative Strategist & App Developer",
+      "jobTitle": "Founder @NinJa · Founder & CEO @TAVRYN",
       "sameAs": [
-        "https://linkedin.com/in/iamsamialaa",
+        "https://www.linkedin.com/in/iamsamialaa",
         "https://behance.net/iamsamialaa",
-        "https://github.com/iamsamialaadev"
+        "https://github.com/iamsamialaadev",
+        "https://vimeo.com/iamsamialaa"
+      ],
+      "worksFor": [
+        {
+          "@type": "Organization",
+          "name": "NinJa",
+          "url": "https://ninjaglobal.vercel.app/",
+          "sameAs": [
+            "https://www.linkedin.com/company/ninjaglobalgroup",
+            "https://www.facebook.com/ninjaglobalgroup/",
+            "https://www.instagram.com/ninjaglobalgroup/",
+            "https://x.com/ninjaggroup",
+            "https://www.youtube.com/@ninjaglobalgroup",
+            "https://www.tiktok.com/@ninjaglobalgroup"
+          ]
+        },
+        {
+          "@type": "Organization",
+          "name": "NinJa TAVRYN",
+          "url": "https://tavrynglobal.vercel.app/"
+        }
       ],
       "description": "Founder of NinJa, Creative Strategist, Sales & Marketing Manager, and App Developer building brands, digital products and marketing systems."
     }
@@ -262,7 +283,13 @@
                     <template x-for="(proj, i) in t.portfolio_items" :key="i">
                         <div class="group relative overflow-hidden rounded-[2rem] card-blur hover-lift shadow-xl h-[350px] md:h-[450px]" data-aos="zoom-in" :data-aos-delay="i*50">
                             <div class="absolute inset-0 bg-brand/20 opacity-0 group-hover:opacity-100 transition-opacity duration-500 z-10 pointer-events-none"></div>
-                            <img :src="proj.img" :alt="proj.title || proj.name || 'Project'" @error="handleImageError" loading="lazy" width="800" height="600" class="w-full h-full object-cover opacity-50 group-hover:opacity-80 group-hover:scale-110 transition duration-1000">
+                            <div x-show="proj.soon" class="absolute inset-0 flex items-center justify-center" style="background:radial-gradient(circle at 50% 40%,#1b2a44 0%,#0D1B2A 70%);padding-bottom:6rem">
+                                <span class="text-white font-black text-3xl md:text-4xl" style="letter-spacing:.05em;opacity:.9" x-text="lang === 'ar' ? 'قريبًا' : 'Coming Soon'"></span>
+                            </div>
+                            <div x-show="proj.fit === 'contain'" class="absolute inset-0" style="background:radial-gradient(circle at 50% 40%,#1b2a44 0%,#0D1B2A 70%)"></div>
+                            <img x-show="proj.img" :src="proj.img" :alt="proj.name + ' logo'" @error="handleImageError" loading="lazy" width="800" height="600"
+                                 :style="proj.fit === 'contain' ? 'object-fit:contain;padding:3.5rem 3rem 9rem;position:relative' : 'object-fit:cover'"
+                                 class="w-full h-full opacity-90 group-hover:opacity-100 group-hover:scale-110 transition duration-1000">
                             <div class="absolute inset-0 bg-gradient-to-t from-black via-black/20 to-transparent p-6 md:p-10 flex flex-col justify-end text-start">
                                 <span class="text-accent text-[10px] md:text-xs font-black uppercase mb-2" x-text="proj.tags"></span>
                                 <h4 class="text-xl md:text-2xl font-black mb-4 text-white" x-text="proj.name"></h4>
@@ -464,6 +491,16 @@
                         <a href="https://vimeo.com/iamsamialaa" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="Vimeo"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M22.396 7.158c-.093 2.026-1.507 4.799-4.245 8.32C15.477 18.961 13.028 20.71 10.9 20.71c-1.314 0-2.425-1.213-3.333-3.64-.606-2.218-1.213-4.436-1.82-6.655-.675-2.493-1.4-3.739-2.174-3.739-.168 0-.759.354-1.77 1.063L.96 6.84c1.046-.912 2.075-1.822 3.087-2.731 1.417-1.282 2.49-1.957 3.222-2.024 1.719-.151 2.78 1.029 3.187 3.538.455 2.8.775 4.545.961 5.238.438 1.957.928 2.934 1.468 2.934.404 0 1.028-.658 1.869-1.974.842-1.316 1.297-2.311 1.366-2.986.134-1.248-.354-1.871-1.467-1.871-.505 0-1.027.118-1.568.354 1.029-3.37 3-5.006 5.91-4.907 2.14.075 3.146 1.468 3.02 4.18z"/></svg></a>
                         <a href="https://github.com/iamsamialaadev" target="_blank" rel="noopener noreferrer" class="w-12 h-12 rounded-2xl bg-brand/10 flex items-center justify-center text-brand hover:bg-brand hover:text-white transition shadow-sm" aria-label="GitHub"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.041-1.416-4.041-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/></svg></a>
                     </div>
+                    <h4 class="font-black text-lg mb-4 text-brand" style="margin-top:2rem">NinJa</h4>
+                    <ul class="flex flex-wrap justify-center md:justify-start font-bold text-gray-500 text-sm" style="gap:.5rem 1rem">
+                        <li><a href="https://ninjaglobal.vercel.app/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition" x-text="lang === 'ar' ? 'الموقع' : 'Website'"></a></li>
+                        <li><a href="https://www.linkedin.com/company/ninjaglobalgroup" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">LinkedIn</a></li>
+                        <li><a href="https://www.facebook.com/ninjaglobalgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">Facebook</a></li>
+                        <li><a href="https://www.instagram.com/ninjaglobalgroup/" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">Instagram</a></li>
+                        <li><a href="https://x.com/ninjaggroup" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">X</a></li>
+                        <li><a href="https://www.youtube.com/@ninjaglobalgroup" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">YouTube</a></li>
+                        <li><a href="https://www.tiktok.com/@ninjaglobalgroup" target="_blank" rel="noopener noreferrer" class="hover:text-brand transition">TikTok</a></li>
+                    </ul>
                 </div>
             </div>
             <div class="pt-16 border-t border-black/5 dark:border-white/5 flex flex-col md:flex-row justify-between items-center text-center md:text-start gap-8">
