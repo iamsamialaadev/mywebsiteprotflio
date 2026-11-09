@@ -287,7 +287,7 @@
                             <div x-show="proj.soon" class="absolute inset-0 flex items-center justify-center" style="background:radial-gradient(circle at 50% 40%,#1b2a44 0%,#0D1B2A 70%);padding-bottom:6rem">
                                 <span class="text-white font-black text-3xl md:text-4xl" style="letter-spacing:.05em;opacity:.9" x-text="lang === 'ar' ? 'قريبًا' : 'Coming Soon'"></span>
                             </div>
-                            <div x-show="proj.fit === 'contain'" class="absolute inset-0" style="background:radial-gradient(circle at 50% 40%,#1b2a44 0%,#0D1B2A 70%)"></div>
+                            <div x-show="proj.fit === 'contain'" class="absolute inset-0" :style="proj.bg === 'light' ? 'background:radial-gradient(circle at 50% 35%,#ffffff 0%,#e8edf4 75%)' : 'background:radial-gradient(circle at 50% 40%,#1b2a44 0%,#0D1B2A 70%)'"></div>
                             <img x-show="proj.img" :src="proj.img" :alt="proj.name + ' logo'" @error="handleImageError" loading="lazy" width="800" height="600"
                                  :style="proj.fit === 'contain' ? 'object-fit:contain;padding:3.5rem 3rem 9rem;position:relative' : 'object-fit:cover'"
                                  class="w-full h-full opacity-90 group-hover:opacity-100 group-hover:scale-110 transition duration-1000">
@@ -527,7 +527,7 @@
     </div>
 
     <!-- Scripts -->
-    <script src="translations.js?v=20261109"></script>
+    <script src="translations.js?v=20261109b"></script>
     <script src="script.js?v=20261108"></script>
     <script src="https://unpkg.com/alpinejs@3.14.0/dist/cdn.min.js" defer></script>
 </body>
