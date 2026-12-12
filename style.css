@@ -150,3 +150,10 @@ nav.scrolled {
     html { scroll-behavior: auto; }
     *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
 }
+
+/* 10 nav links: keep them on one row on small laptops (1024-1279px) */
+@media (min-width: 1024px) and (max-width: 1279px) {
+    #main-nav .lg\:flex.space-x-6 { gap: 1rem; }
+    #main-nav .lg\:flex.space-x-6 > * { margin-left: 0 !important; margin-right: 0 !important; }
+    #main-nav .nav-link-custom { font-size: 0.78rem; letter-spacing: 0.01em; }
+}

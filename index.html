@@ -95,7 +95,7 @@
     <link rel="preload" as="image" href="assets/img/0me-640.webp" fetchpriority="high">
 
     <link rel="stylesheet" href="tailwind.css?v=20261108">
-    <link rel="stylesheet" href="style.css?v=20261108">
+    <link rel="stylesheet" href="style.css?v=20261212">
 
     <!-- Alpine.js & AOS -->
     <link rel="preload" href="https://unpkg.com/aos@2.3.1/dist/aos.css" as="style" onload="this.onload=null;this.rel='stylesheet'">
@@ -212,7 +212,7 @@
     </section>
 
     <!-- Sections Loop -->
-    <template x-for="(section, idx) in ['about', 'skills', 'portfolio', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact']">
+    <template x-for="(section, idx) in ['about', 'skills', 'portfolio', 'cases', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact']">
         <section :id="section"
                  x-show="section !== 'vimeo' && section !== 'github' || (section === 'vimeo' && vimeoVideos.length > 0) || (section === 'github' && githubRepos.length > 0)"
                  class="py-16 md:py-32 px-6" :class="idx % 2 === 0 ? 'bg-white dark:bg-[#0B1521] transition-colors' : ''">
@@ -298,6 +298,31 @@
                                 <a :href="proj.link" target="_blank" rel="noopener noreferrer" class="text-white border-b-2 border-brand font-bold inline-block w-fit text-sm" x-text="t.portfolio.view"></a>
                             </div>
                         </div>
+                    </template>
+                </div>
+
+                <!-- Case Studies Content -->
+                <div x-show="section === 'cases'" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 md:gap-8">
+                    <template x-for="(cs, i) in t.cases_items" :key="cs.name">
+                        <article class="card-blur p-6 md:p-8 hover-lift text-start border-b-4 border-brand flex flex-col justify-between" data-aos="fade-up" :data-aos-delay="i*50">
+                            <div>
+                                <div class="flex items-start justify-between gap-4 mb-4">
+                                    <span class="text-accent text-[10px] md:text-xs font-black uppercase tracking-widest" x-text="cs.industry"></span>
+                                    <span class="text-gray-500 dark:text-gray-400 text-[10px] md:text-xs font-bold" x-text="cs.period"></span>
+                                </div>
+                                <h4 class="text-xl md:text-2xl font-black mb-2 text-primary dark:text-white" x-text="cs.name"></h4>
+                                <p class="text-brand dark:text-accent text-sm font-black mb-4" x-text="cs.role"></p>
+                                <p class="text-gray-500 dark:text-gray-400 font-bold leading-relaxed text-sm md:text-base mb-6" x-text="cs.desc"></p>
+                            </div>
+                            <div>
+                                <div class="flex flex-wrap gap-2" :class="cs.link ? 'mb-6' : ''">
+                                    <template x-for="tag in cs.tags" :key="tag">
+                                        <span class="px-3 py-1.5 bg-black/5 dark:bg-white/5 rounded-xl text-[10px] md:text-xs font-black uppercase" x-text="tag"></span>
+                                    </template>
+                                </div>
+                                <a x-show="cs.link" :href="cs.link" target="_blank" rel="noopener noreferrer" class="text-primary dark:text-white border-b-2 border-brand font-bold inline-block w-fit text-sm" x-text="cs.link_label"></a>
+                            </div>
+                        </article>
                     </template>
                 </div>
 
