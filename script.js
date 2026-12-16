@@ -282,7 +282,7 @@ function portfolio() {
         },
 
         updateActiveSection() {
-            const sections = ['hero', 'about', 'skills', 'portfolio', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact'];
+            const sections = ['hero', 'about', 'skills', 'portfolio', 'cases', 'github', 'behance', 'vimeo', 'experience', 'education', 'contact'];
 
             // Priority: Bottom Detection
             const isAtBottom = (window.innerHeight + window.scrollY) >= (document.body.offsetHeight - 100);
